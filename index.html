@@ -261,6 +261,36 @@ details summary{cursor:pointer;font-weight:800;min-height:36px;display:flex;alig
 .tiles div{background:var(--card2);border-radius:14px;padding:10px 2px}.tiles b{display:block;font-size:1.25rem;font-variant-numeric:tabular-nums}.tiles span{font-size:.68rem;color:var(--muted)}
 
 #toast{width:max-content;max-width:92vw}
+
+/* v5: stretching plans */
+.sech{margin:10px 2px 0;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:8px}
+.sech::before{content:"";width:4px;height:16px;border-radius:3px;background:linear-gradient(#7BE04A,#1FC46B)}
+.pcard{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:12px;width:100%;border-radius:22px;padding:12px 14px 12px 12px;color:#fff;cursor:pointer;position:relative;box-shadow:var(--shadow);min-height:118px;-webkit-tap-highlight-color:transparent}
+.pcard:active{transform:scale(.985)}.pcard:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.pcard .pfig{flex:none;width:92px;height:92px;border-radius:18px;background:rgba(255,255,255,.92);overflow:hidden}
+.pcard .pfig .fig{width:100%;height:100%}
+.pcard .ptx{min-width:0;flex:1;display:flex;flex-direction:column;gap:4px;padding-right:56px}
+.pcard h3{margin:0;font-size:1.08rem;line-height:1.15;text-transform:uppercase;letter-spacing:.01em;text-wrap:balance}
+.pcard p{margin:0;font-size:.8rem;color:rgba(255,255,255,.88);line-height:1.3}
+.pcard .pm{display:flex;gap:10px;font-size:.78rem;font-weight:700;margin-top:2px;flex-wrap:wrap}
+.pcard .pgo{position:absolute;right:12px;bottom:12px;background:#fff;color:#1b1713;font-weight:900;border-radius:99px;padding:7px 16px;font-size:.9rem}
+.exrow .fig,.wcard .wh .fig{background:#EEF2F8}
+#plan{position:fixed;inset:0;z-index:125;background:var(--bg);display:none;flex-direction:column;overflow-y:auto}
+#plan.open{display:flex;animation:fade .2s ease both}
+.phead{color:#fff;padding:calc(16px + env(safe-area-inset-top,0px)) 18px 22px;position:relative;display:flex;flex-direction:column;gap:30px}
+.phead h1{color:#fff;margin:0 0 4px;font-size:1.7rem;line-height:1.12;text-wrap:balance}.phead p{margin:0;color:rgba(255,255,255,.88)}
+.pback{background:rgba(0,0,0,.28);color:#fff;border:0;width:42px;height:42px;font-size:1.3rem;border-radius:50%}
+.psum{padding:14px 18px;font-weight:900;letter-spacing:.05em;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px}
+.psum::before{content:"";width:4px;height:18px;border-radius:3px;background:#F0508A}
+.plist{padding:0 16px;width:100%;max-width:560px;margin:0 auto}
+.prow{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.ptx2{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px}.ptx2 b{text-transform:uppercase;font-size:.95rem;line-height:1.25}.ptx2 .num{color:var(--muted);font-size:1.05rem}
+.pthumb{flex:none;width:92px;height:92px;border-radius:14px;background:#EEF2F8;overflow:hidden}.pthumb .fig{width:100%;height:100%}
+.pstart{position:sticky;bottom:0;margin-top:auto;padding:12px 16px calc(14px + env(safe-area-inset-bottom,0px));background:linear-gradient(transparent,var(--bg) 35%)}
+.pstart .btn.go{width:100%;max-width:560px;margin:0 auto;display:block;background:linear-gradient(90deg,#9BE000,#00E27A);color:#0b2a14;font-size:1.25rem;font-weight:900;letter-spacing:.04em;border-radius:99px;min-height:54px;box-shadow:0 8px 20px rgba(0,200,100,.3)}
+.rfig.st{max-width:380px;aspect-ratio:auto;height:min(36vh,320px)}
+.rfig.st+.rph{margin-top:2px}
+#runner .rtm{width:128px;height:128px}#runner .rtm b{font-size:2.8rem}
 </style>
 </head>
 <body>
@@ -295,6 +325,7 @@ details summary{cursor:pointer;font-weight:800;min-height:36px;display:flex;alig
   <div class="pn"><div class="hd"><h2 class="grow" id="shTitle"></h2><button type="button" class="ib" data-act="sheetClose" data-al="close" aria-label="Close">&times;</button></div><div class="bd" id="shBody"></div></div>
 </div>
 
+<div id="plan" role="dialog" aria-modal="true" aria-label="Plan"></div>
 <div id="runner" role="dialog" aria-modal="true" aria-label="Workout"></div>
 
 <div id="onb" role="dialog" aria-modal="true" aria-label="Setup">
@@ -369,10 +400,10 @@ qty_err:['Quantity must be above 0.','मात्रा 0 से ज़्य�
 cu_t:['My own food','अपना खाना'],cu_name:['Food name','खाने का नाम'],cu_ph:['e.g. Ghar ka rajma chawal','जैसे: घर का राजमा चावल'],cu_err:['Enter a name and calories.','नाम और कैलोरी भरें।'],
 close:['Close','बंद करें'],prev_day:['Previous day','पिछला दिन'],next_day:['Next day','अगला दिन'],
 t_wk:['Desi Home Workouts','देसी होम वर्कआउट'],no_eq:['No equipment needed','बिना किसी सामान के'],min_today:['min today','मिनट आज'],kcal_ap:['kcal approx','kcal लगभग'],sess7:['sessions in 7 days','7 दिन में सेशन'],
-exs:['Exercises ({0})','एक्सरसाइज़ ({0})'],work_s:['{0}s work','{0} सेकंड काम'],rest_s:['{0}s rest','{0} सेकंड आराम'],rounds_n:['{0} rounds','{0} राउंड'],
+exs:['Exercises ({0})','एक्सरसाइज़ ({0})'],ex_n:['{0} exercises','{0} एक्सरसाइज़'],mins_ex:['{0} MIN • {1} EXERCISES','{0} मिनट • {1} एक्सरसाइज़'],go:['GO!','शुरू!'],plan_back:['Back','वापस'],mins_n:['{0} min','{0} मिनट'],fig_note:['Tip: breathe slowly. Never push into pain.','सुझाव: धीमी साँस लें। दर्द तक कभी न खींचें।'],work_s:['{0}s work','{0} सेकंड काम'],rest_s:['{0}s rest','{0} सेकंड आराम'],rounds_n:['{0} rounds','{0} राउंड'],
 lvl_beg:['Beginner','शुरुआती'],lvl_all:['All levels','सभी लेवल'],lvl_mid:['Intermediate','मध्यम'],
 wk_note:['Calories are an estimate. Stop if you feel pain. See a doctor if you have a health condition.','कैलोरी अंदाज़ा है। दर्द हो तो रुक जाएँ। कोई बीमारी हो तो डॉक्टर से पूछ लें।'],
-ph_ready:['Get ready','तैयार हो जाएँ'],ph_work:['Go!','करें!'],ph_rest:['Rest','आराम'],step_of:['Step {0} / {1}','स्टेप {0} / {1}'],round_of:['Round {0}/{1}','राउंड {0}/{1}'],
+ph_ready:['Ready to go!','तैयार हो जाओ!'],ph_work:['Go!','करें!'],ph_rest:['Rest','आराम'],step_of:['Step {0} / {1}','स्टेप {0} / {1}'],round_of:['Round {0}/{1}','राउंड {0}/{1}'],
 pause:['Pause','रोकें'],resume:['Resume','चालू करें'],skip:['Skip','आगे'],prev:['Prev','पीछे'],stop:['Stop','बंद'],
 elapsed:['Elapsed','बीता'],remain:['Left','बाकी'],burn:['kcal','kcal'],next_up:['Next: {0}','अगला: {0}'],
 v_on:['Voice on','आवाज़ चालू'],v_off:['Voice off','आवाज़ बंद'],
@@ -458,7 +489,8 @@ var DEG=Math.PI/180, LEN={t:50,ua:24,fa:22,th:38,sh:36,hd:13};
 function fk(P){
   var px=100,py=0,u=[Math.sin(P.t*DEG),-Math.cos(P.t*DEG)];
   var n=[px+u[0]*LEN.t,py+u[1]*LEN.t];
-  var h=[n[0]+u[0]*(LEN.hd+4),n[1]+u[1]*(LEN.hd+4)];
+  var hu=[Math.sin((P.t+(P.ht||0))*DEG),-Math.cos((P.t+(P.ht||0))*DEG)];
+  var h=[n[0]+hu[0]*(LEN.hd+4),n[1]+hu[1]*(LEN.hd+4)];
   function lim(o,a,l1,l2){
     var d1=[Math.sin(a[0]*DEG),Math.cos(a[0]*DEG)],d2=[Math.sin(a[1]*DEG),Math.cos(a[1]*DEG)];
     var m=[o[0]+d1[0]*l1,o[1]+d1[1]*l1];
@@ -559,6 +591,231 @@ function figInner(a,front){
   return h;
 }
 function figSvg(a,front,cls){return '<svg class="fig '+(cls||'')+'" viewBox="0 0 200 200" aria-hidden="true">'+figInner(a,front)+'</svg>'}
+
+/* v5: illustrated character, stretching library, plans.  Loaded after workouts.js (overrides the stick figure). */
+
+/* ---------- more poses (angles: 0 = down, 90 = forward, 180 = up, negative = backward) ---------- */
+/* front-view standing */
+Q('fStand',0,[8,8],[-8,-8],[4,2],[-4,-2]);
+Q('armsUpF',0,[166,172],[-166,-172],[4,2],[-4,-2]);
+Q('reachUp',-3,[177,179],[-177,-179],[2,0],[-2,0],{up:7});
+Q('sbend',24,[18,10],[152,108],[4,2],[-4,-2]);
+Q('neckT',0,[112,196],[-12,-8],[4,2],[-4,-2],{ht:36});
+Q('neckC',0,[112,196],[-12,-8],[4,2],[-4,-2],{ht:0});
+Q('triA',0,[8,8],[-8,-8],[4,2],[-4,-2]);
+Q('triB',0,[170,14],[128,150],[4,2],[-4,-2]);
+Q('crossA',0,[-86,-92],[-34,-112],[4,2],[-4,-2]);
+Q('hipsA',-9,[42,-18],[-42,18],[4,2],[-4,-2]);
+Q('hipsB',9,[42,-18],[-42,18],[4,2],[-4,-2]);
+Q('sideLg',0,[26,150],[-26,-150],[70,0],[-48,-48]);
+Q('sideLgUp',0,[26,150],[-26,-150],[4,2],[-4,-2]);
+Q('bflyA',16,[22,-16],[18,-20],[80,-90],[-80,90],{up:5});
+Q('bflyB',40,[40,-6],[36,-8],[80,-90],[-80,90],{up:5});
+/* side-view upper body */
+Q('ac0',0,[176,178],[168,172],[3,0],[-3,0]);
+Q('ac1',0,[90,92],[82,84],[3,0],[-3,0]);
+Q('ac2',0,[4,6],[-4,-2],[3,0],[-3,0]);
+Q('ac3',0,[-90,-92],[-98,-100],[3,0],[-3,0]);
+Q('chestA',-2,[6,6],[2,2],[3,0],[-3,0]);
+Q('chestB',-6,[-48,-54],[-42,-50],[3,0],[-3,0]);
+Q('doorA',2,[90,178],[88,176],[3,0],[-3,0]);
+Q('doorB',14,[90,178],[88,176],[3,0],[-3,0]);
+Q('wristA',0,[90,160],[88,158],[3,0],[-3,0]);
+Q('wristB',0,[90,24],[88,22],[3,0],[-3,0]);
+Q('hugA',16,[80,-156],[86,-150],[3,0],[-3,0]);
+Q('hugB',2,[-42,-60],[-38,-56],[3,0],[-3,0]);
+Q('nFwd',4,[60,172],[56,170],[3,0],[-3,0],{ht:42});
+Q('nBack',-2,[40,-20],[-36,-120],[3,0],[-3,0],{ht:-34});
+Q('nStr',0,[8,8],[-6,-6],[3,0],[-3,0]);
+Q('shrA',0,[10,10],[4,4],[3,0],[-3,0]);
+Q('shrB',0,[-14,-10],[-18,-14],[3,0],[-3,0]);
+/* standing legs */
+Q('quad',-4,[8,8],[-10,-10],[2,0],[-8,-168]);
+Q('quadF',-4,[8,8],[-10,-10],[2,0],[-4,-120]);
+Q('hamF',58,[74,78],[70,76],[40,40],[-45,35]);
+Q('hamU',6,[10,10],[6,6],[40,40],[-45,35]);
+Q('calfW',20,[100,94],[98,92],[72,-4],[-50,-50]);
+Q('calfW0',8,[100,94],[98,92],[40,-4],[-34,-34]);
+Q('lsA',0,[8,8],[-8,-8],[46,26],[2,0]);
+Q('lsB',0,[-8,-8],[8,8],[-44,-54],[2,0]);
+Q('wDog0',60,[86,88],[84,86],[2,0],[-2,0]);
+Q('wDog',90,[90,92],[88,90],[2,0],[-2,0],{ht:-14});
+Q('mala',26,[14,158],[10,152],[78,-8],[72,-12]);
+Q('hipF0',-2,[168,172],[170,176],[75,0],[0,-85]);
+Q('hipF1',-8,[170,174],[172,178],[80,0],[0,-80]);
+/* floor */
+Q('child',102,[86,92],[84,90],[70,-100],[72,-102]);
+Q('childUp',84,[100,100],[98,98],[66,-100],[68,-102]);
+Q('catA',77,[2,2],[0,0],[0,-92],[0,-92],{ht:46});
+Q('catB',83,[2,2],[0,0],[0,-92],[0,-92],{ht:-32});
+Q('sitUp',6,[44,70],[40,66],[90,90],[90,90],{up:7});
+Q('sitFold',74,[86,88],[84,86],[90,90],[90,90],{up:7});
+Q('lieFlat',-90,[84,88],[80,86],[90,90],[90,90],{up:9});
+Q('lieKnees',-90,[88,88],[86,86],[125,52],[125,52],{up:9});
+Q('kneeC1',-90,[116,116],[112,112],[152,62],[90,90],{up:9});
+Q('kneeC2',-90,[116,116],[112,112],[152,62],[152,62],{up:9});
+Q('bridge',-123,[88,88],[86,86],[100,-20],[100,-20],{up:7});
+Q('lyHam',-90,[122,124],[120,122],[168,168],[90,90],{up:9});
+Q('lyHamA',-90,[110,110],[108,108],[150,150],[90,90],{up:9});
+
+/* ---------- exercise helper ---------- */
+function X(id,en,hi,den,dhi,p,o){
+  var e={n:[en,hi],d:[den,dhi],p:p,id:id};if(o)for(var k in o)e[k]=o[k];
+  e.k=e.p.map(function(n){return POSE[n]});e.per=e.per||4;EX[id]=e;
+}
+function XM(id,from,en,hi,o){var e=EX[from],c={};for(var k in e)c[k]=e[k];c.n=[en,hi];c.id=id;c.flip=1;if(o)for(var q in o)c[q]=o[q];EX[id]=c}
+
+/* upper body, neck */
+X('acw','Arm circles (forward)','आर्म सर्कल (आगे)','Big slow circles forward. Keep the shoulders relaxed.','बड़े, धीमे गोले आगे की ओर। कंधे ढीले रखें।',['ac0','ac1','ac2','ac3'],{per:4.4});
+X('accw','Arm circles (backward)','आर्म सर्कल (पीछे)','Reverse the circles. Breathe normally.','अब उल्टी दिशा में गोले बनाएँ। साँस सामान्य रखें।',['ac0','ac3','ac2','ac1'],{per:4.4});
+X('sbL','Standing side bend (left)','खड़े होकर साइड बेंड (बायाँ)','Reach one arm over the head and lean. Feel the side stretch.','एक हाथ सिर के ऊपर से ले जाकर साइड में झुकें। बगल में खिंचाव महसूस करें।',['armsUpF','sbend'],{front:1,per:4.6});
+XM('sbR','sbL','Standing side bend (right)','खड़े होकर साइड बेंड (दायाँ)');
+X('ntL','Neck tilt (left)','गर्दन झुकाव (बायाँ)','Ear towards the shoulder. Do not pull hard.','कान को कंधे की ओर झुकाएँ। ज़ोर से न खींचें।',['fStand','neckT'],{front:1,per:5});
+XM('ntR','ntL','Neck tilt (right)','गर्दन झुकाव (दायाँ)');
+X('ntF','Chin to chest','ठोड़ी सीने की ओर','Lower the chin slowly, hands light behind the head.','ठोड़ी धीरे से नीचे लाएँ, हाथ सिर के पीछे हल्के रखें।',['nStr','nFwd'],{per:5});
+X('ntB','Look up gently','धीरे से ऊपर देखें','Hands on the back, lift the chin a little. Go easy.','हाथ कमर पर, ठोड़ी थोड़ी ऊपर। ज़्यादा न करें।',['nStr','nBack'],{per:5});
+X('sroll','Shoulder rolls','शोल्डर रोल्स','Roll both shoulders back in big circles.','दोनों कंधे पीछे की ओर बड़े गोलों में घुमाएँ।',['shrA','shrB'],{per:2.6});
+X('triL','Triceps stretch (left)','ट्राइसेप्स स्ट्रेच (बायाँ)','Hand behind the head, other hand gently presses the elbow.','हाथ सिर के पीछे, दूसरे हाथ से कोहनी को हल्का दबाएँ।',['triA','triB'],{front:1,per:5});
+XM('triR','triL','Triceps stretch (right)','ट्राइसेप्स स्ट्रेच (दायाँ)');
+X('xbL','Cross-body shoulder stretch (left)','कंधे का स्ट्रेच (बायाँ)','Pull the arm across the chest. Keep the shoulder down.','बाजू को सीने के आर-पार खींचें। कंधा नीचे रखें।',['fStand','crossA'],{front:1,per:5});
+XM('xbR','xbL','Cross-body shoulder stretch (right)','कंधे का स्ट्रेच (दायाँ)');
+X('chest','Chest opener','सीना खोलें','Hands behind the back, squeeze the shoulder blades, lift the chest.','हाथ पीछे, कंधों के ब्लेड पास लाएँ, सीना ऊपर।',['chestA','chestB'],{per:5});
+X('door','Doorway chest stretch','दरवाज़े पर चेस्ट स्ट्रेच','Forearms on the door frame, step through gently.','बाजू दरवाज़े की चौखट पर रखें, हल्का आगे बढ़ें।',['doorA','doorB'],{per:5});
+X('wrist','Wrist stretch','कलाई का स्ट्रेच','Fingers up, then fingers down. Gentle pull.','उँगलियाँ ऊपर, फिर नीचे। हल्का खिंचाव।',['wristA','wristB'],{per:4});
+X('reach','Overhead reach','ऊपर की ओर रीच','Interlace the fingers, stretch tall, rise on the toes.','उँगलियाँ फँसाएँ, ऊपर तक खिंचें, पंजों पर उठें।',['fStand','reachUp'],{front:1,per:5});
+X('hug','Upper back hug','अपर बैक हग','Hug yourself, round the upper back, then open the arms.','खुद को गले लगाएँ, ऊपरी पीठ गोल करें, फिर हाथ खोलें।',['hugA','hugB'],{per:5});
+/* standing lower body */
+X('ffold','Standing forward fold','खड़े होकर आगे झुकना','Hinge at the hips, knees soft, let the head hang.','कमर से झुकें, घुटने हल्के मुड़े, सिर ढीला छोड़ दें।',['stand','fold'],{per:6});
+X('wdog','Wall back stretch','दीवार पर बैक स्ट्रेच','Hands on a wall, hips back, flat back, head between the arms.','हाथ दीवार पर, कमर पीछे, पीठ सीधी, सिर बाजुओं के बीच।',['wDog0','wDog'],{per:5});
+X('quadL','Quad stretch (left)','क्वाड स्ट्रेच (बायाँ)','Heel to the hip, knees together, stand tall.','एड़ी कूल्हे की ओर, घुटने साथ, सीधे खड़े रहें।',['stand','quad'],{per:6});
+XM('quadR','quadL','Quad stretch (right)','क्वाड स्ट्रेच (दायाँ)');
+X('hamL','Hamstring stretch (left)','हैमस्ट्रिंग स्ट्रेच (बायाँ)','Front leg straight, toes up, hinge forward with a flat back.','आगे का पैर सीधा, पंजा ऊपर, पीठ सीधी रखकर आगे झुकें।',['hamU','hamF'],{per:5});
+XM('hamR','hamL','Hamstring stretch (right)','हैमस्ट्रिंग स्ट्रेच (दायाँ)');
+X('calfL','Calf stretch (left)','पिंडली स्ट्रेच (बायाँ)','Back heel pressed down, back leg straight, push the wall.','पीछे की एड़ी ज़मीन पर, पैर सीधा, दीवार को धकेलें।',['calfW0','calfW'],{per:5});
+XM('calfR','calfL','Calf stretch (right)','पिंडली स्ट्रेच (दायाँ)');
+X('hflL','Hip flexor stretch (left)','हिप फ्लेक्सर स्ट्रेच (बायाँ)','Kneel, push the hips forward, arms up, belly in.','घुटने पर बैठें, कमर आगे धकेलें, हाथ ऊपर, पेट अंदर।',['hipF0','hipF1'],{per:5});
+XM('hflR','hflL','Hip flexor stretch (right)','हिप फ्लेक्सर स्ट्रेच (दायाँ)');
+X('sidelg','Side lunge stretch','साइड लंज स्ट्रेच','Wide stance, sink to one side, other leg straight.','पैर चौड़े, एक तरफ झुकें, दूसरा पैर सीधा।',['sideLgUp','sideLg'],{front:1,per:5});
+X('mala','Deep squat hold','गहरी स्क्वाट पोज़','Heels down, palms together, press the knees out.','एड़ियाँ ज़मीन पर, हथेलियाँ जुड़ी, घुटने बाहर दबाएँ।',['mala','mala'],{per:4,hold:1});
+X('legsw','Leg swings','लेग स्विंग','Swing one leg forward and back, hold a wall for balance.','एक पैर आगे-पीछे झुलाएँ, संतुलन के लिए दीवार पकड़ें।',['lsA','lsB'],{per:2.4});
+X('sway','Hip sway','कमर का झूला','Hands on the hips, sway side to side, loosen the waist.','हाथ कमर पर, दाएँ-बाएँ झूलें, कमर ढीली करें।',['hipsA','hipsB'],{front:1,per:3});
+/* floor */
+X('child',"Child's pose",'बालासन','Sit back on the heels, arms long in front, forehead down.','एड़ियों पर बैठें, हाथ आगे फैलाएँ, माथा ज़मीन की ओर।',['childUp','child'],{per:6});
+X('cat','Cat-cow','कैट-काउ','On all fours, round the back and tuck the chin, then lift the chest.','चारों हाथ-पैरों पर, पीठ गोल कर ठोड़ी अंदर, फिर सीना ऊपर।',['catA','catB'],{per:4});
+X('cobraS','Cobra stretch','भुजंगासन स्ट्रेच','Lift the chest, hips on the floor, shoulders away from ears.','सीना उठाएँ, कमर ज़मीन पर, कंधे कानों से दूर।',['cobra','cobra'],{per:4,hold:1});
+X('sfold','Seated forward fold','बैठकर आगे झुकना','Legs straight, reach towards the toes with a long spine.','पैर सीधे, पीठ लंबी रखकर पंजों की ओर बढ़ें।',['sitUp','sitFold'],{per:6});
+X('bfly','Butterfly stretch','तितली स्ट्रेच','Soles together, knees fall out, lean forward gently.','तलवे जुड़े, घुटने बाहर, हल्का आगे झुकें।',['bflyA','bflyB'],{front:1,per:6});
+X('kc1','Knee to chest (left)','घुटना सीने की ओर (बायाँ)','Lie down, hug one knee in, other leg long.','पीठ के बल लेटें, एक घुटना सीने से लगाएँ, दूसरा पैर लंबा।',['lieFlat','kneeC1'],{per:5});
+XM('kc2','kc1','Knee to chest (right)','घुटना सीने की ओर (दायाँ)');
+X('kc3','Both knees to chest','दोनों घुटने सीने की ओर','Hug both knees in, rock very gently.','दोनों घुटने सीने से लगाएँ, बहुत हल्का हिलें।',['lieKnees','kneeC2'],{per:5});
+X('bridge','Glute bridge','ग्लूट ब्रिज','Press the feet down, lift the hips, squeeze, lower slowly.','पैर दबाएँ, कमर ऊपर उठाएँ, दबाएँ, धीरे नीचे।',['lieKnees','bridge'],{per:3.6});
+X('lyham','Lying hamstring stretch (left)','लेटकर हैमस्ट्रिंग स्ट्रेच (बायाँ)','Lift one leg, hold behind the thigh, keep the knee soft.','एक पैर ऊपर उठाएँ, जाँघ के पीछे पकड़ें, घुटना थोड़ा ढीला।',['lyHamA','lyHam'],{per:5});
+XM('lyhamR','lyham','Lying hamstring stretch (right)','लेटकर हैमस्ट्रिंग स्ट्रेच (दायाँ)');
+X('sava','Relax and breathe','आराम और साँस','Lie flat, close the eyes, slow deep breaths.','सीधे लेटें, आँखें बंद, धीमी गहरी साँसें।',['lieFlat','lieFlat'],{per:5,hold:1});
+/* reuse earlier poses with new names */
+X('lungeS','Lunge stretch','लंज स्ट्रेच','Step back, sink the hips, chest tall.','पीछे कदम रखें, कमर नीचे, सीना सीधा।',['lungeR','lungeR'],{per:4,hold:1});
+X('lungeS2','Lunge stretch (other side)','लंज स्ट्रेच (दूसरी ओर)','Switch legs. Chest tall.','पैर बदलें। सीना सीधा।',['lungeL','lungeL'],{per:4,hold:1});
+X('dogS','Downward dog','पर्वतासन','Hips high, heels reaching down, long spine.','कमर ऊपर, एड़ियाँ नीचे की ओर, पीठ लंबी।',['downDog','downDog'],{per:4,hold:1});
+X('foldS','Forward fold hang','आगे झुककर लटकें','Let the head and arms hang heavy.','सिर और बाजू भारी होकर लटकने दें।',['fold','fold'],{per:5,hold:1});
+X('upS','Stand tall and reach','सीधे खड़े होकर ऊपर','Reach up, lean back slightly, breathe in.','हाथ ऊपर, थोड़ा पीछे झुकें, साँस अंदर।',['stand','armsUp'],{per:5});
+X('namS','Prayer pose','प्रणाम मुद्रा','Palms together, shoulders relaxed, breathe slowly.','हथेलियाँ जुड़ी, कंधे ढीले, धीमी साँस।',['namaste','namaste'],{per:5,hold:1});
+
+/* ---------- plans ---------- */
+function PL(id,cat,en,hi,den,dhi,lvl,c,list,rest){
+  WORKOUTS.push({id:id,cat:cat,n:[en,hi],sub:[den,dhi],lvl:lvl,met:2.5,c:c,ex:list.map(function(l){return l[0]}),secs:list.map(function(l){return l[1]}),rest:rest==null?5:rest,rounds:1,work:20,stretch:1});
+}
+var CATS_W=[['office',['FOR OFFICE WORKERS','ऑफिस वालों के लिए']],['run',['FOR RUNNERS','दौड़ने वालों के लिए']],['routine',['ROUTINE','रोज़ की रूटीन']],['body',['FULL BODY & BACK','पूरा शरीर और पीठ']],['desi',['DESI WORKOUTS','देसी वर्कआउट']]];
+WORKOUTS.forEach(function(w){w.cat='desi'});
+
+PL('back_pain','office','Back pain relief','पीठ दर्द से राहत','Ease a stiff back after long sitting','लंबे समय बैठने के बाद अकड़ी पीठ को आराम','beg',['#7B6A58','#3E3329'],
+  [['cat',30],['child',30],['kc1',25],['kc2',25],['kc3',25],['bridge',30],['cobraS',25],['ffold',30],['sava',30]]);
+PL('neck_sh','office','Neck & shoulder relief','गर्दन और कंधे का दर्द','Loosen the neck and shoulders at your desk','डेस्क पर ही गर्दन और कंधे ढीले करें','beg',['#8A7A6E','#44382E'],
+  [['ntF',20],['ntL',25],['ntR',25],['ntB',15],['sroll',20],['xbL',25],['xbR',25],['triL',25],['triR',25],['hug',20]]);
+PL('hunched','office','Hunched back relief','झुकी पीठ से राहत','Open the chest, fix rounded shoulders','सीना खोलें, झुके कंधे सीधे करें','beg',['#6D7B8C','#2B3440'],
+  [['chest',30],['door',30],['hug',25],['acw',20],['accw',20],['wrist',20],['wdog',30],['reach',25]]);
+PL('sitting','office','Sitting too much stretch','ज़्यादा बैठने का स्ट्रेच','Hips, lower back and legs after a long day','लंबे दिन के बाद कमर, पीठ और पैर','beg',['#9A8668','#4A3F2C'],
+  [['hflL',30],['hflR',30],['quadL',25],['quadR',25],['hamL',25],['hamR',25],['mala',30],['child',30],['sava',20]]);
+PL('prerun','run','Pre-run warm up','दौड़ से पहले वार्म-अप','Wake up the legs in 3 minutes','3 मिनट में पैर तैयार करें','all',['#C9A25A','#6B5420'],
+  [['march',20],['legsw',20],['legsw',20],['sidelg',20],['lungeS',15],['lungeS2',15],['acw',15],['sway',15],['hk',20]]);
+PL('postrun','run','Post-run cool down','दौड़ के बाद कूल-डाउन','Slow the heart rate, release tight legs','दिल की धड़कन शांत करें, पैर खोलें','all',['#B9A37B','#5A4A2A'],
+  [['quadL',25],['quadR',25],['hamL',25],['hamR',25],['calfL',25],['calfR',25],['hflL',25],['hflR',25],['bfly',30],['kc3',25],['sava',30]]);
+PL('morning','routine','Morning warm-up','सुबह का वार्म-अप','Four easy minutes to start the day','दिन शुरू करने के 4 आसान मिनट','beg',['#E8A34E','#8C4B14'],
+  [['reach',25],['sbL',20],['sbR',20],['acw',20],['sroll',15],['ffold',25],['cat',25],['cobraS',20],['child',25],['upS',20]]);
+PL('sleepy','routine','Sleepy-time stretching','सोने से पहले स्ट्रेचिंग','Calm the body and mind before bed','सोने से पहले शरीर और मन शांत करें','beg',['#5B5F97','#252849'],
+  [['ntL',20],['ntR',20],['child',35],['cat',25],['sfold',35],['bfly',30],['kc1',25],['kc2',25],['kc3',25],['sava',45]]);
+PL('full','body','Full body stretching','पूरे शरीर की स्ट्रेचिंग','Head to toe in 5 minutes','सिर से पैर तक 5 मिनट में','all',['#5E8C86','#2B4A46'],
+  [['reach',20],['sbL',20],['sbR',20],['triL',20],['triR',20],['chest',20],['ffold',25],['hflL',20],['hflR',20],['quadL',20],['quadR',20],['child',25],['kc3',20],['sava',20]]);
+PL('upper','body','Upper body stretching','ऊपरी शरीर की स्ट्रेचिंग','Arms, shoulders, chest and neck','बाजू, कंधे, सीना और गर्दन','beg',['#8A6F8F','#3E2E43'],
+  [['acw',20],['accw',20],['sbL',20],['sbR',20],['wdog',30],['triL',20],['triR',20],['xbL',20],['xbR',20],['chest',25],['door',25],['wrist',20]]);
+PL('lower','body','Lower body stretching','निचले शरीर की स्ट्रेचिंग','Quads, hamstrings, calves and hips','क्वाड, हैमस्ट्रिंग, पिंडली और कमर','all',['#6FA3B8','#2A5066'],
+  [['legsw',20],['sidelg',25],['quadL',25],['quadR',25],['hamL',25],['hamR',25],['calfL',25],['calfR',25],['hflL',25],['hflR',25],['mala',30],['bfly',30],['lyham',25],['lyhamR',25]]);
+PL('backs','body','Back stretching','पीठ की स्ट्रेचिंग','Spine mobility and lower-back care','रीढ़ की लचक और कमर की देखभाल','beg',['#6A9A7A','#2A4A38'],
+  [['cat',30],['child',30],['cobraS',25],['dogS',25],['foldS',25],['kc1',25],['kc2',25],['kc3',25],['bridge',30],['lyham',20],['lyhamR',20],['sava',25]]);
+
+/* ---------- the character ---------- */
+var C_SKIN='#F1B596',C_SKIN2='#DE9E80',C_HAIR='#5A3325',C_TOP='#F0508A',C_LEG='#3C3C48',C_LEG2='#2B2B35',C_SHOE='#F0508A';
+function ln(x1,y1,x2,y2,c,w){return '<line x1="'+x1.toFixed(1)+'" y1="'+y1.toFixed(1)+'" x2="'+x2.toFixed(1)+'" y2="'+y2.toFixed(1)+'" stroke="'+c+'" stroke-width="'+w+'" stroke-linecap="round"/>'}
+function cr(x,y,r,c){return '<circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="'+r+'" fill="'+c+'"/>'}
+function figInner(a,front,flip){
+  var g=[],h=[a[0],a[1]],n=[a[2],a[3]],hip=[a[4],a[5]];
+  function P(i){return [a[i*2],a[i*2+1]]}
+  var sx=front?7:0,lx=front?5:0;
+  function sh(p,d){return [p[0]+d,p[1]]}
+  var A1=[sh(P(3),sx),sh(P(4),sx)],A2=[sh(P(5),-sx),sh(P(6),-sx)];
+  var L1=[sh(P(7),lx),sh(P(8),lx)],L2=[sh(P(9),-lx),sh(P(10),-lx)];
+  var out='<ellipse cx="100" cy="179" rx="54" ry="5" fill="rgba(20,30,50,.14)"/>';
+  function arm(A,c){return ln(n[0]+(A===A1?sx:-sx),n[1],A[0][0],A[0][1],c,6.4)+ln(A[0][0],A[0][1],A[1][0],A[1][1],c,6)+cr(A[1][0],A[1][1],3.6,c)}
+  function toeDir(k,f,fr,sd){
+    var dx=f[0]-k[0],dy=f[1]-k[1],l=Math.sqrt(dx*dx+dy*dy)||1;dx/=l;dy/=l;
+    if(fr)return [sd*8,0];
+    var tx=dy,ty=-dx;               /* perpendicular, forward */
+    if(ty>0.45)return [-8,1.5];    /* foot on the floor behind the knee */
+    return [tx*8,ty*8];
+  }
+  function leg(L,c,sd){
+    var t=toeDir(L[0],L[1],front,sd);
+    return ln(hip[0]+(L===L1?lx:-lx),hip[1],L[0][0],L[0][1],c,9.6)+ln(L[0][0],L[0][1],L[1][0],L[1][1],c,8.6)+ln(L[1][0],L[1][1],L[1][0]+t[0],L[1][1]+t[1],C_SHOE,6.4);
+  }
+  /* back layer */
+  out+=arm(A2,C_SKIN2)+leg(L2,C_LEG2,-1);
+  /* torso: waistband, midriff, top */
+  var vx=n[0]-hip[0],vy=n[1]-hip[1];
+  function tp(s){return [hip[0]+vx*s,hip[1]+vy*s]}
+  var p0=tp(0),p1=tp(0.24),p2=tp(0.42),p3=tp(1);
+  out+=ln(p0[0],p0[1],p1[0],p1[1],C_LEG,15)+ln(p1[0],p1[1],p2[0],p2[1],C_SKIN,12.6)+ln(p2[0],p2[1],p3[0],p3[1],C_TOP,15.4);
+  /* near leg */
+  out+=leg(L1,C_LEG,1);
+  /* head */
+  var ux=h[0]-n[0],uy=h[1]-n[1],ul=Math.sqrt(ux*ux+uy*uy)||1;ux/=ul;uy/=ul;
+  var fx=-uy,fy=ux;
+  out+=ln(n[0],n[1],h[0]-ux*3,h[1]-uy*3,C_SKIN2,6);
+  if(front){
+    out+=cr(h[0]+ux*10,h[1]+uy*10,6,C_HAIR)+cr(h[0],h[1],12.6,C_HAIR)+cr(h[0]-ux*1.8,h[1]-uy*1.8,10.4,C_SKIN);
+    out+='<circle cx="'+(h[0]-fx*3.4-ux*1.4).toFixed(1)+'" cy="'+(h[1]-fy*3.4-uy*1.4).toFixed(1)+'" r="1.1" fill="#3a2418"/><circle cx="'+(h[0]+fx*3.4-ux*1.4).toFixed(1)+'" cy="'+(h[1]+fy*3.4-uy*1.4).toFixed(1)+'" r="1.1" fill="#3a2418"/>';
+  }else{
+    var b1=[h[0]-fx*8+ux*5,h[1]-fy*8+uy*5],b2=[h[0]-fx*16-ux*9,h[1]-fy*16-uy*9];
+    out+=ln(b1[0],b1[1],b2[0],b2[1],C_HAIR,7);
+    out+=cr(h[0],h[1],12.4,C_HAIR)+cr(h[0]+fx*2.8-ux*0.8,h[1]+fy*2.8-uy*0.8,9.8,C_SKIN);
+    out+='<circle cx="'+(h[0]+fx*6.4-ux*0.5).toFixed(1)+'" cy="'+(h[1]+fy*6.4-uy*0.5).toFixed(1)+'" r="1.15" fill="#3a2418"/>';
+  }
+  /* near arm in front */
+  out+=arm(A1,C_SKIN);
+  if(flip)out='<g transform="translate(200 0) scale(-1 1)">'+out+'</g>';
+  return out;
+}
+function figSvg(a,front,cls,flip,vb){return '<svg class="fig '+(cls||'')+'" viewBox="'+(vb||'0 0 200 200')+'" aria-hidden="true">'+figInner(a,front,flip)+'</svg>'}
+/* tight viewBox around all keyframes of an exercise, so the character fills the frame */
+function exBox(e,asp){
+  var mnx=999,mxx=-999,mny=999,i,k,a,m=24;
+  for(k=0;k<e.k.length;k++){a=e.k[k];for(i=0;i<a.length;i+=2){mnx=Math.min(mnx,a[i]);mxx=Math.max(mxx,a[i]);mny=Math.min(mny,a[i+1])}}
+  if(e.flip){var t=200-mxx;mxx=200-mnx;mnx=t}
+  var w=mxx-mnx+2*m,h=190-(mny-m);
+  w=Math.max(w,110);h=Math.max(h,100);
+  if(w/h>asp)h=w/asp;else w=h*asp;
+  var cx=(mnx+mxx)/2,x0=cx-w/2;
+  if(x0<0)x0=0;if(x0+w>200)x0=Math.max(0,200-w);
+  return x0.toFixed(1)+' '+(190-h).toFixed(1)+' '+w.toFixed(1)+' '+h.toFixed(1);
+}
 
 </script>
 <script>
@@ -773,7 +1030,7 @@ function setTab(t){
 function render(t){t=t||tab;if(t==='home')renderHome();else if(t==='log')renderLog();else if(t==='workouts')renderWorkouts();else if(t==='profile')renderProfile()}
 function renderAll(){render(tab)}
 var ov=null;
-function ovOpen(name,closeFn){ov={name:name,close:closeFn};try{history.pushState({ov:name},'')}catch(e){}}
+function ovOpen(name,closeFn){var swap=ov&&ov.name==='plan';ov={name:name,close:closeFn};try{if(swap)history.replaceState({ov:name},'');else history.pushState({ov:name},'')}catch(e){}}
 function ovClose(){if(!ov)return;var o=ov;ov=null;o.close();try{if(history.state&&history.state.ov)history.back()}catch(e){}}
 window.addEventListener('popstate',function(){if(ov){var o=ov;ov=null;o.close()}});
 document.addEventListener('keydown',function(e){
@@ -993,32 +1250,59 @@ function addCustom(){
 function estKcal(w,minutes){return Math.round(w.met*(profile?profile.weight:60)*minutes/60)}
 function exOf(w,i){return EX[w.ex[i]]}
 function buildSteps(w){
-  var steps=[{type:'ready',ex:exOf(w,0),sec:5}],r,i;
+  var steps=[{type:'ready',ex:exOf(w,0),sec:w.stretch?15:5}],r,i;
   for(r=0;r<w.rounds;r++)for(i=0;i<w.ex.length;i++){
-    steps.push({type:'work',ex:exOf(w,i),sec:w.work,round:r+1});
+    steps.push({type:'work',ex:exOf(w,i),sec:w.secs?w.secs[i]:w.work,round:r+1});
     var last=(r===w.rounds-1&&i===w.ex.length-1);
     if(!last&&w.rest>0)steps.push({type:'rest',ex:i<w.ex.length-1?exOf(w,i+1):exOf(w,0),sec:w.rest});
   }
   return steps;
 }
 function totalSec(w){return buildSteps(w).slice(1).reduce(function(a,s){return a+s.sec},0)}
-function thumb(w){var e=exOf(w,w.id==='surya'?4:0);return figSvg(e.k[e.k.length>1?1:0],!!e.front)}
+function poseOf(e){return e.k[e.k.length>1?1:0]}
+function exFig(e){return figSvg(poseOf(e),!!e.front,'',e.flip,exBox(e,1))}
+function thumb(w){var e=exOf(w,w.id==='surya'?4:Math.min(1,w.ex.length-1));return exFig(e)}
+function planCard(w){
+  var mins=Math.max(1,Math.round(totalSec(w)/60));
+  return '<button type="button" class="pcard" data-act="openPlan" data-id="'+w.id+'" style="background:linear-gradient(120deg,'+w.c[0]+','+w.c[1]+')">'+
+    '<div class="pfig">'+thumb(w)+'</div><div class="ptx"><h3>'+esc(L2(w.n))+'</h3><p>'+esc(L2(w.sub))+'</p>'+
+    '<div class="pm"><span>&#9202; '+T('mins_n',mins)+'</span><span>&#9889; '+T('ex_n',w.ex.length)+'</span></div></div><span class="pgo">'+T('go')+'</span></button>';
+}
 function renderWorkouts(){
   var el=$('#s-workouts'),t=dkey();
   var wm=dayWorkoutMin(t),week=0,i;for(i=0;i<7;i++)week+=(wlogs[addDays(t,-i)]||[]).length;
   var kc=(wlogs[t]||[]).reduce(function(a,w){return a+w.kcal},0);
   var h='<div><p class="eyebrow">'+T('no_eq')+'</p><h1>'+T('t_wk')+'</h1></div>'+
    '<div class="kpis"><div class="kpi"><b>'+wm+'</b><span class="small muted">'+T('min_today')+'</span></div><div class="kpi"><b>'+kc+'</b><span class="small muted">'+T('kcal_ap')+'</span></div><div class="kpi"><b>'+week+'</b><span class="small muted">'+T('sess7')+'</span></div></div>';
-  WORKOUTS.forEach(function(w){
-    var mins=Math.round(totalSec(w)/60);
-    h+='<div class="card wcard"><div class="wh" style="background:linear-gradient(135deg,'+w.c[0]+','+w.c[1]+')">'+thumb(w)+'<div class="grow"><h2>'+esc(L2(w.n))+'</h2><p>'+esc(L2(w.sub))+'</p></div></div><div class="wb">'+
-      '<div class="seg" style="gap:6px"><span class="chip">⏱ ~'+mins+' '+T('min')+'</span><span class="chip">'+T('lvl_'+w.lvl)+'</span><span class="chip">🔥 ~'+estKcal(w,mins)+' kcal</span>'+(w.rest?'<span class="chip">'+T('work_s',w.work)+' / '+T('rest_s',w.rest)+'</span>':'<span class="chip">'+T('work_s',w.work)+'</span>')+'<span class="chip">'+T('rounds_n',w.rounds)+'</span></div>'+
-      '<button type="button" class="btn" data-act="startWk" data-id="'+w.id+'">▶ '+T('start')+'</button>'+
-      '<details><summary>'+T('exs',w.ex.length)+'</summary>'+uniq(w.ex).map(function(k){var e=EX[k];return '<div class="exrow">'+figSvg(e.k[e.k.length>1?1:0],!!e.front)+'<div class="tx"><b>'+esc(L2(e.n))+'</b>'+esc(L2(e.d))+'</div></div>'}).join('')+'</details></div></div>';
+  CATS_W.forEach(function(c){
+    var list=WORKOUTS.filter(function(w){return w.cat===c[0]});if(!list.length)return;
+    h+='<h2 class="sech">'+esc(L2(c[1]))+'</h2>';
+    list.forEach(function(w){
+      if(w.stretch){h+=planCard(w);return}
+      var mins=Math.round(totalSec(w)/60);
+      h+='<div class="card wcard"><div class="wh" style="background:linear-gradient(135deg,'+w.c[0]+','+w.c[1]+')">'+thumb(w)+'<div class="grow"><h2>'+esc(L2(w.n))+'</h2><p>'+esc(L2(w.sub))+'</p></div></div><div class="wb">'+
+      '<div class="seg" style="gap:6px"><span class="chip">&#9202; ~'+mins+' '+T('min')+'</span><span class="chip">'+T('lvl_'+w.lvl)+'</span><span class="chip">&#128293; ~'+estKcal(w,mins)+' kcal</span>'+(w.rest?'<span class="chip">'+T('work_s',w.work)+' / '+T('rest_s',w.rest)+'</span>':'<span class="chip">'+T('work_s',w.work)+'</span>')+'<span class="chip">'+T('rounds_n',w.rounds)+'</span></div>'+
+      '<button type="button" class="btn" data-act="startWk" data-id="'+w.id+'">&#9654; '+T('start')+'</button>'+
+      '<details><summary>'+T('exs',w.ex.length)+'</summary>'+uniq(w.ex).map(function(k){var e=EX[k];return '<div class="exrow">'+exFig(e)+'<div class="tx"><b>'+esc(L2(e.n))+'</b>'+esc(L2(e.d))+'</div></div>'}).join('')+'</details></div></div>';
+    });
   });
   h+='<p class="small muted">'+T('wk_note')+'</p>';
   el.innerHTML=h;
 }
+var planId=null;
+function openPlan(id){
+  var w=WORKOUTS.filter(function(x){return x.id===id})[0];if(!w)return;planId=id;
+  var mins=Math.max(1,Math.round(totalSec(w)/60)),rows='';
+  w.ex.forEach(function(k,i){var e=EX[k],sc=w.secs?w.secs[i]:w.work;
+    rows+='<div class="prow"><div class="ptx2"><b>'+esc(L2(e.n))+'</b><span class="num">'+mmss(sc)+'</span></div><div class="pthumb">'+exFig(e)+'</div></div>'});
+  var pl=$('#plan');
+  pl.innerHTML='<div class="phead" style="background:linear-gradient(135deg,'+w.c[0]+','+w.c[1]+')"><button type="button" class="ib pback" data-act="planClose" aria-label="'+T('plan_back')+'">&#8592;</button><div><h1>'+esc(L2(w.n))+'</h1><p>'+esc(L2(w.sub))+'</p></div></div>'+
+    '<div class="psum">'+T('mins_ex',mins,w.ex.length)+'</div><div class="plist">'+rows+'<p class="small muted" style="padding:10px 2px 90px">'+T('fig_note')+'</p></div>'+
+    '<div class="pstart"><button type="button" class="btn go" data-act="startWk" data-id="'+w.id+'">'+T('start').toUpperCase()+'</button></div>';
+  pl.classList.add('open');document.body.classList.add('lock');pl.scrollTop=0;
+  ovOpen('plan',function(){closePlanEl()});
+}
+function closePlanEl(){var pl=$('#plan');pl.classList.remove('open');if(!run)document.body.classList.remove('lock')}
 function uniq(a){var o=[];a.forEach(function(x){if(o.indexOf(x)<0)o.push(x)});return o}
 
 /* voice */
@@ -1045,6 +1329,7 @@ var run=null,tick=null,raf=null;
 var RC=2*Math.PI*66;
 function startWorkout(id){
   var w=WORKOUTS.filter(function(x){return x.id===id})[0];if(!w)return;
+  $('#plan').classList.remove('open');
   var steps=buildSteps(w),cum=[0],i;
   for(i=0;i<steps.length;i++)cum.push(cum[i]+(steps[i].type==='ready'?0:steps[i].sec));
   var first=steps[0].ex;
@@ -1052,7 +1337,7 @@ function startWorkout(id){
   run.end=Date.now()+run.left;
   var rn=$('#runner');
   rn.innerHTML='<div class="rin"><div class="rtop"><button type="button" class="ib" data-act="runStop" aria-label="'+T('stop')+'">&times;</button><div class="segs" id="rsegs"></div><button type="button" class="ib" data-act="voice" id="rvoice" aria-label="'+T('voice')+'"></button></div>'+
-    '<div class="rfig" id="rfig" style="background:linear-gradient(135deg,'+w.c[1]+',#1a120a)"><svg class="fig" id="rsvg" viewBox="0 0 200 200" aria-hidden="true">'+figInner(run.disp,!!first.front)+'</svg></div>'+
+    '<div class="rfig'+(w.stretch?' st':'')+'" id="rfig" style="background:'+(w.stretch?'linear-gradient(180deg,#F4F7FC,#E4EBF5)':'linear-gradient(135deg,'+w.c[1]+',#1a120a)')+'"><svg class="fig" id="rsvg" viewBox="0 0 200 200" aria-hidden="true">'+figInner(run.disp,!!first.front,first.flip)+'</svg></div>'+
     '<div class="rph ready" id="rph"></div><div class="rname" id="rname"></div><p class="rtip" id="rtip"></p>'+
     '<div class="rtm"><svg viewBox="0 0 150 150" aria-hidden="true"><circle cx="75" cy="75" r="66" fill="none" stroke="var(--track)" stroke-width="10"/><circle id="rcirc" cx="75" cy="75" r="66" fill="none" stroke="#FF9933" stroke-width="10" stroke-linecap="round" stroke-dasharray="'+RC.toFixed(1)+'" stroke-dashoffset="0" transform="rotate(-90 75 75)"/></svg><b id="rtm"></b></div>'+
     '<div class="rnext" id="rnext"></div>'+
@@ -1074,17 +1359,18 @@ function enterStep(first){
   var ph=$('#rph');ph.className='rph '+s.type;
   ph.textContent=(s.type==='work'?T('ph_work'):s.type==='rest'?T('ph_rest'):T('ph_ready'))+(s.type==='work'&&w.rounds>1?' · '+T('round_of',s.round,w.rounds):'');
   $('#rname').textContent=s.type==='rest'?T('ph_rest'):nm;
-  $('#rtip').textContent=s.type==='ready'?L2(w.n):s.type==='rest'?T('next_up',nm):L2(ex.d);
+  $('#rtip').textContent=s.type==='ready'?(w.stretch?L2(ex.d):L2(w.n)):s.type==='rest'?T('next_up',nm):L2(ex.d);
   var nx='';
   if(s.type==='work'){var j=run.i+1;while(j<run.steps.length&&run.steps[j].type==='rest')j++;if(j<run.steps.length)nx=T('next_up',L2(run.steps[j].ex.n))}
   $('#rnext').textContent=nx;
+  var sv=$('#rsvg');if(sv)sv.setAttribute('viewBox',w.stretch?exBox(ex,1.1):'0 0 200 200');
   var c=$('#rcirc');c.setAttribute('stroke',s.type==='work'?'#FF9933':s.type==='rest'?'#3DD68C':'#5AA2FF');
   var wi=0,k;for(k=0;k<run.i;k++)if(run.steps[k].type==='work')wi++;
   $$('#rsegs i').forEach(function(e,idx){var cur=s.type==='work'?wi:wi-1;e.className=idx<cur?'dn':idx===cur&&s.type==='work'?'on':''});
   $('#rtm').textContent=Math.ceil(run.left/1000);
   /* voice + sound */
   if(s.type==='ready')say(T('say_start',L2(w.n),nm));
-  else if(s.type==='work'){say(T('say_go',nm)+(w.work>=25&&s.round===1&&w.id!=='surya'&&voiceOn?' '+L2(ex.d):''))}
+  else if(s.type==='work'){say(T('say_go',nm)+(s.sec>=20&&s.round===1&&w.id!=='surya'&&voiceOn?' '+L2(ex.d):''))}
   else say(T('say_rest',nm));
   if(!first){beep(s.type==='work'?880:520,0.2);vib(s.type==='work'?[120,60,120]:200)}
 }
@@ -1115,7 +1401,7 @@ function frame(now){
   if(!run.finished){
     if(!run.paused)run.animT+=dt;
     var s=run.steps[run.i],ex=s.ex,tgt;
-    if(s.type!=='work'||ex.k.length===1){tgt=ex.k[0]}
+    if((s.type!=='work'&&!run.w.stretch)||ex.k.length===1){tgt=ex.k[0]}
     else{
       var n=ex.k.length,u=((run.animT/ex.per)%1)*n,seg=Math.floor(u),f=u-seg;f=f*f*(3-2*f);
       tgt=lerpArr(ex.k[seg%n],ex.k[(seg+1)%n],f);
@@ -1125,11 +1411,7 @@ function frame(now){
     for(i=0;i<run.disp.length;i++)run.disp[i]+=(tgt[i]-run.disp[i])*a;
     var arr=run.disp.slice();for(i=1;i<arr.length;i+=2)arr[i]+=br;
     var svg=$('#rsvg');
-    if(svg){
-      var L=figLines(arr,!!ex.front),ls=svg.querySelectorAll('line:not(.gl)'),hd=svg.querySelector('.hd');
-      for(i=0;i<L.length&&i<ls.length;i++){var q=L[i],e=ls[i];e.setAttribute('x1',q[0].toFixed(1));e.setAttribute('y1',q[1].toFixed(1));e.setAttribute('x2',q[2].toFixed(1));e.setAttribute('y2',q[3].toFixed(1));e.setAttribute('class',q[4])}
-      hd.setAttribute('cx',arr[0].toFixed(1));hd.setAttribute('cy',arr[1].toFixed(1));
-    }
+    if(svg)svg.innerHTML=figInner(arr,!!ex.front,ex.flip);
   }
   raf=requestAnimationFrame(frame);
 }
@@ -1305,6 +1587,8 @@ document.addEventListener('click',function(ev){
     case 'qtyUp':qtyStep(1);break;case 'qtyDn':qtyStep(-1);break;
     case 'addEntry':addEntryFromSheet();break;
     case 'startWk':startWorkout(el.dataset.id);break;
+    case 'openPlan':openPlan(el.dataset.id);break;
+    case 'planClose':ovClose();break;
     case 'runPause':runPause();break;case 'runSkip':runSkip();break;case 'runPrev':runPrev();break;
     case 'runStop':runStopBtn();break;
     case 'runDone':ovClose();setTab('workouts');break;
