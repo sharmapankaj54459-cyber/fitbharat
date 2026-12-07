@@ -395,6 +395,47 @@ nav#nav button[aria-current="page"]{color:#101411;background:var(--accent)}
 .dots i.on{background:var(--accent)!important}
 .water .bar i{background:#5AA2FF}
 .btn:disabled{opacity:.45;box-shadow:none}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
+.cal span{font-size:.7rem;color:var(--muted)}.cal b{font-weight:600;font-size:.85rem;padding:6px 0;border-radius:10px;background:var(--card2);font-variant-numeric:tabular-nums}
+.cal b.on{background:var(--accent);color:#101411;font-weight:800}.cal b.now{outline:2px solid var(--fg);outline-offset:1px}
+.rtb{position:sticky;top:0;z-index:5;background:var(--accent);color:#101411;border-radius:14px;padding:10px 14px;display:flex;align-items:center;gap:8px;font-weight:700}.rtb .chip{margin-left:auto;color:#101411;background:rgba(255,255,255,.5);border-color:transparent}
+details summary{cursor:pointer;font-weight:700;padding:8px 0}
+/* ===== v6c reference-inspired ===== */
+body{background:radial-gradient(120% 45% at 50% -8%,rgba(198,243,106,.13),transparent 62%),var(--bg);background-attachment:fixed}
+:root:not([data-theme="dark"]) body{background:radial-gradient(120% 40% at 50% -10%,rgba(198,243,106,.28),transparent 60%),var(--bg)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) body{background:radial-gradient(120% 45% at 50% -8%,rgba(198,243,106,.13),transparent 62%),var(--bg)}}
+:root[data-theme="dark"] body{background:radial-gradient(120% 45% at 50% -8%,rgba(198,243,106,.13),transparent 62%),var(--bg)}
+.sbar{display:flex;align-items:center;gap:10px;width:100%;border:1px solid var(--line);background:var(--card);border-radius:99px;padding:12px 14px;text-align:left;box-shadow:var(--shadow)}
+.sbar .mic,.mic2{width:36px;height:36px;border-radius:50%;background:var(--accent);display:inline-flex;align-items:center;justify-content:center;flex:none;border:0;color:#101411}
+.wstrip{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.wd{border:0;background:var(--card2);border-radius:18px;padding:8px 2px;display:flex;flex-direction:column;align-items:center;gap:2px;color:var(--fg)}
+.wd span{font-size:.62rem;color:var(--muted);text-transform:uppercase}.wd b{font-size:.78rem}.wd svg{width:34px;height:34px}
+.wd.now{background:var(--accent);color:#101411}.wd.now span{color:#101411;opacity:.7}
+.wod{display:flex;gap:14px;align-items:center;background:linear-gradient(150deg,#1B211C,#12180F);border:1px solid rgba(198,243,106,.15);border-radius:26px;padding:14px;color:#F5F7F2;box-shadow:0 12px 30px rgba(0,0,0,.2)}
+.wod .wf{width:42%;max-width:150px;aspect-ratio:1;border-radius:20px;background:#232B24;overflow:hidden;flex:none}.wod .wf svg{width:100%;height:100%}
+.wod .wt{display:flex;flex-direction:column;gap:6px;min-width:0;align-items:flex-start}.wod h2{font-size:1.1rem;color:#F5F7F2}.wod .muted,.wod .eyebrow{color:#929B91}
+.tag{background:var(--accent);color:#101411;border-radius:99px;padding:2px 10px;font-size:.68rem;font-weight:800}
+.donut{display:flex;align-items:center;gap:14px}.donut svg{width:120px;height:120px;flex:none}.mt{flex:1;border-collapse:collapse;font-size:.85rem}.mt td{padding:6px 4px;border-bottom:1px solid var(--line)}.mt td i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
+.gg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.gt{background:var(--card2);border-radius:18px;padding:12px;display:flex;flex-direction:column;gap:2px}.gt b{font-size:1.25rem}
+.gauge{height:10px;border-radius:99px;background:linear-gradient(90deg,#5AA2FF 0 17%,#3DD68C 17% 50%,#F5C542 50% 75%,#FF5757 75%);position:relative;margin:14px 0 6px}.gauge i{position:absolute;top:-5px;width:6px;height:20px;border-radius:3px;background:var(--fg);transform:translateX(-50%);box-shadow:0 0 0 2px var(--card)}
+.gl{display:flex;justify-content:space-between;font-size:.65rem;color:var(--muted)}
+.hab{display:flex;flex-direction:column;gap:6px;padding:8px 0;border-top:1px solid var(--line)}.hab:first-of-type{border-top:0}
+.pl{display:flex;gap:6px}.pl span{flex:1;text-align:center;border:1px solid var(--line);border-radius:99px;padding:5px 2px;font-size:.72rem;color:var(--muted)}
+.pl span.on{background:var(--card2);color:var(--fg);border-color:var(--muted);font-weight:700}.pl span.on.ok{background:var(--accent);color:#101411;border-color:var(--accent)}.pl span.on.no{background:rgba(255,87,87,.14);color:var(--danger);border-color:var(--danger)}
+.chips button.on{background:var(--accent);color:#101411;border-color:var(--accent)}
+.pillrow{margin:0 -4px;padding:0 4px}
+.lh{font-weight:800;color:var(--acc-text);padding:6px 4px 0;font-size:.9rem}
+.coachbg{background:radial-gradient(100% 40% at 50% 0,rgba(198,243,106,.14),transparent 70%)}
+.hey{text-align:center;padding:28px 8px 12px;display:flex;flex-direction:column;gap:10px}.hey h1{font-size:1.6rem;line-height:1.25}
+.cc{display:flex;gap:10px;overflow-x:auto;padding-bottom:4px}.mc{flex:none;width:150px;background:var(--card2);border-radius:20px;padding:10px;display:flex;flex-direction:column;gap:6px}.mc .wf{aspect-ratio:1;border-radius:14px;background:#232B24;overflow:hidden}.mc .wf svg{width:100%;height:100%}.mc b{font-size:.88rem}
+.cin input{flex:1;min-width:0}
+.prc{display:flex;gap:12px;justify-content:center}.pc{display:flex;flex-direction:column;align-items:center;gap:6px;width:30%}.pc small{font-size:.7rem;text-align:center}
+.c{width:84px;height:84px;border-radius:50%;border:3px solid var(--accent);background:var(--card);display:flex;flex-direction:column;align-items:center;justify-content:center}.c b{font-size:1.3rem}.c span{font-size:.65rem;color:var(--muted);margin-top:-2px}
+.setrow{display:flex;align-items:center;gap:12px;width:100%;border:0;background:none;padding:14px 0;border-top:1px solid var(--line);text-align:left;color:var(--fg)}.setrow:first-child{border-top:0}
+.nb{font-style:normal;background:var(--accent);color:#101411;border-radius:99px;min-width:22px;height:22px;display:inline-flex;align-items:center;justify-content:center;font-size:.75rem;font-weight:800}
+@keyframes dash{to{stroke-dashoffset:0}}
+.ach .a i{width:46px;height:50px;display:flex;align-items:center;justify-content:center;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);background:linear-gradient(160deg,var(--accent),#7FB800);font-size:1.3rem}
+.ach .a.lock i{background:var(--track)}
 </style>
 </head>
 <body>
@@ -493,7 +534,7 @@ cal:['Calories','कैलोरी'],pro:['Protein','प्रोटीन'],ca
 left:['kcal left','kcal बाकी'],over:['kcal over','kcal ज़्यादा'],
 add_food:['+ Add food','+ खाना जोड़ें'],water:['Water','पानी'],glasses:['{0} of {1} glasses','{1} में से {0} गिलास'],undo250:['Undo 250 ml','250 ml वापस'],
 tip_t:['Tip of the day','आज की टिप'],wk_today:['Today’s workout','आज का वर्कआउट'],min_done:['{0} min done today','आज {0} मिनट हो गए'],not_yet:['Not started yet','अभी शुरू नहीं किया'],
-start:['Start','शुरू करें'],more:['Do more','और करें'],last7:['Last 7 days','पिछले 7 दिन'],last7n:['Saffron bar is today. Red means over target.','केसरिया बार आज का है। लाल यानी टारगेट से ज़्यादा।'],
+start:['Start','शुरू करें'],more:['Do more','और करें'],last7:['Last 7 days','पिछले 7 दिन'],last7n:['Lime bar is today. Red means over target.','आज का बार हरे-नींबू रंग का है। लाल मतलब टारगेट से ऊपर।'],
 streak:['{0}-day streak','{0} दिन की स्ट्रीक'],streak0:['Log a meal to start a streak','स्ट्रीक के लिए आज खाना लॉग करें'],
 badges:['Achievements','उपलब्धियाँ'],
 b_first:['First meal logged','पहला खाना लॉग'],b_3:['3-day streak','3 दिन की स्ट्रीक'],b_7:['7-day streak','7 दिन की स्ट्रीक'],b_water:['Water goal hit','पानी का लक्ष्य पूरा'],b_wk1:['First workout','पहला वर्कआउट'],b_wk5:['5 workouts','5 वर्कआउट'],
@@ -1382,6 +1423,7 @@ function renderWorkouts(){
   var h='<div><p class="eyebrow">'+T('no_eq')+'</p><h1>'+T('t_wk')+'</h1></div>'+
    '<div class="kpis"><div class="kpi"><b>'+wm+'</b><span class="small muted">'+T('min_today')+'</span></div><div class="kpi"><b>'+kc+'</b><span class="small muted">'+T('kcal_ap')+'</span></div><div class="kpi"><b>'+week+'</b><span class="small muted">'+T('sess7')+'</span></div></div>';
   CATS_W.forEach(function(c){
+    if(wkCat!=='all'&&wkCat!==c[0])return;
     var list=WORKOUTS.filter(function(w){return w.cat===c[0]});if(!list.length)return;
     h+='<h2 class="sech">'+esc(L2(c[1]))+'</h2>';
     list.forEach(function(w){
@@ -1905,7 +1947,7 @@ function v6Act(a,el){
   var d=el.dataset,p=$('#panel');
   switch(a){
     case 'panel':openPanel(d.p);break;
-    case 'pBack':if(p.dataset.kind==='ex')openPanel('lib');else ovClose();break;
+    case 'pBack':var BK={ex:'lib',gymAdd:'gym',prog:'progs'}[p.dataset.kind];if(BK)openPanel(BK);else ovClose();break;
     case 'resume':var r=resumeInfo();if(r)startWorkout(r.w.id,r.i);break;
     case 'pgRange':pgRange=+d.r;renderProgress();break;
     case 'pgW':var v=parseFloat($('#wIn').value);if(!(v>=30&&v<=250)){toast(T('wbad'));break}weights[dkey()]=r1(v);S.set('weights',weights);profile.weight=r1(v);profile.t=calcTargets(profile);S.set('profile',profile);toast(T('wsaved'));checkAch();renderProgress();break;
@@ -1915,7 +1957,7 @@ function v6Act(a,el){
     case 'clearNotifs':notifs=[];S.set('notifs',notifs);drawPanel();break;
     case 'wUp':case 'wDn':var i=+d.i,j=a==='wUp'?i-1:i+1;if(j>=0&&j<widgets.order.length){var t=widgets.order[i];widgets.order[i]=widgets.order[j];widgets.order[j]=t;S.set('widgets',widgets);drawPanel()}break;
     case 'wTog':var ix=widgets.hide.indexOf(d.id);if(ix>=0)widgets.hide.splice(ix,1);else widgets.hide.push(d.id);S.set('widgets',widgets);drawPanel();break;
-    case 'wReset':widgets={order:['rings','resume','recs','water','workout','week','quick','tip'],hide:[]};S.set('widgets',widgets);drawPanel();break;
+    case 'wReset':widgets=WDEF();S.set('widgets',widgets);drawPanel();break;
     case 'libF':libF=d.f;drawPanel();break;
     case 'exOpen':openPanel('ex',d.k);break;
     case 'bAdd':bld.items.push({k:d.k,s:30});toast('＋ '+L2(EX[d.k].n));var sc=p.querySelector('.pb2').scrollTop;drawPanel();p.querySelector('.pb2').scrollTop=sc;break;
@@ -1930,6 +1972,7 @@ function v6Act(a,el){
       if(rem.on&&'Notification' in window&&Notification.permission==='default'){try{Notification.requestPermission().then(function(){drawPanel()})}catch(e){}}
       drawPanel();break;
     case 'remT':rem[d.k]=!rem[d.k];S.set('rem',rem);drawPanel();break;
+    default:v6bAct(a,el);break;
     case 'bigTxt':var on=document.documentElement.classList.toggle('big');S.set('big',on);renderProfile();break;
   }
 }
@@ -1962,6 +2005,407 @@ document.addEventListener('submit',function(e){if(e.target.id==='coachForm'){e.p
   },{passive:true});
 })();
 setTimeout(function(){if(profile)checkAch(true)},300);
+
+/* ================= v6b: programs, gym log, PR, calendar, reports, meal plan, fiber, settings, help ================= */
+D.lvl_adv=['Advanced','एडवांस'];
+CATS_W.push(['yoga',['YOGA','योग']],['legs',['KNEES & LEGS','घुटने और पैर']],['splits',['FLEXIBILITY','लचीलापन']],['adv',['ADVANCED','एडवांस']]);
+/* ---- new plans (original sequences from the existing illustrated poses) ---- */
+PL('yoga_flow','yoga','Yoga flow','योग फ्लो','Gentle standing and floor flow','हल्का खड़े होकर और ज़मीन पर फ्लो','beg',['#5E8F10','#243A06'],
+  [['namS',20],['upS',20],['foldS',25],['lungeS',25],['dogS',30],['lungeS2',25],['foldS',25],['upS',20],['cat',30],['child',30],['cobraS',25],['bridge',30],['sava',45]],6);
+PL('yoga_relax','yoga','Evening yoga unwind','शाम का योग रिलैक्स','Slow poses to calm the body','शरीर को शांत करने वाले धीमे आसन','beg',['#3F5E8C','#16243A'],
+  [['namS',25],['sfold',30],['bfly',30],['child',40],['kc1',25],['kc2',25],['lyham',30],['lyhamR',30],['sava',60]],6);
+PL('knee_care','legs','Knee-friendly mobility','घुटनों के लिए मोबिलिटी','Gentle leg stretches around the knee','घुटने के आसपास हल्के स्ट्रेच','beg',['#8C6A3F','#3A2A16'],
+  [['quadL',25],['quadR',25],['hamL',25],['hamR',25],['calfL',25],['calfR',25],['hflL',25],['hflR',25],['bridge',30],['lyham',25],['lyhamR',25],['sava',30]],6);
+PL('knock_knee','legs','Knock-knee support','नॉक-नी सपोर्ट','Hip opening and outer-hip mobility','हिप खोलने और बाहरी हिप की मोबिलिटी','beg',['#7A5A8C','#2B1A3A'],
+  [['legsw',25],['sidelg',25],['mala',30],['bfly',30],['hflL',25],['hflR',25],['bridge',30],['hamL',25],['hamR',25],['sava',30]],6);
+PL('bow_legs','legs','Bow-leg support','बो-लेग सपोर्ट','Hip and calf mobility for leg comfort','पैरों के आराम के लिए हिप और पिंडली मोबिलिटी','beg',['#3F8C7A','#163A30'],
+  [['legsw',25],['mala',30],['sidelg',25],['calfL',25],['calfR',25],['quadL',25],['quadR',25],['bfly',30],['lyham',25],['lyhamR',25],['sava',30]],6);
+PL('splits_a','splits','Splits prep A: hamstrings & hips','स्प्लिट्स प्रेप A: हैमस्ट्रिंग और हिप','Warm up, then long holds for the back of the legs','वार्म-अप के बाद पैरों के पीछे लंबे होल्ड','mid',['#B05A7A','#4A1A2E'],
+  [['legsw',25],['lungeS',35],['lungeS2',35],['hflL',35],['hflR',35],['hamL',35],['hamR',35],['foldS',35],['sava',30]],6);
+PL('splits_b','splits','Splits prep B: inner thigh & groin','स्प्लिट्स प्रेप B: अंदरूनी जाँघ','Side lunges and butterfly for the inner legs','अंदरूनी पैरों के लिए साइड लंज और तितली','mid',['#8C5AB0','#2E1A4A'],
+  [['legsw',25],['sidelg',35],['mala',35],['bfly',45],['calfL',30],['calfR',30],['lyham',30],['lyhamR',30],['sava',30]],6);
+(function(){
+  function clone(id,suf,sufh,dr,dw,drs){var w=WORKOUTS.filter(function(x){return x.id===id})[0];if(!w)return;
+    var c=Object.assign({},w);c.id=id+'Pro';c.cat='adv';c.n=[w.n[0]+' Pro',w.n[1]+' प्रो'];c.sub=['Tougher version: more rounds, longer work','कठिन वर्ज़न: ज़्यादा राउंड, लंबा वर्क'];c.lvl='adv';c.rounds=w.rounds+dr;c.work=(w.work||30)+dw;c.rest=Math.max(w.rest-drs,w.rest?5:0);c.met=(w.met||5)+1.5;WORKOUTS.push(c)}
+  clone('dand','','',2,10,5);clone('hiit','','',1,10,5);clone('plank','','',2,15,5);clone('surya','','',2,0,0);
+})();
+/* ---- programs ---- */
+var PROGS=[
+ {id:'beg7',lvl:'beg',n:['Beginner kickstart · 7 days','बिगिनर किकस्टार्ट · 7 दिन'],d:['morning','surya','sleepy','jj','full','plank',null]},
+ {id:'int14',lvl:'mid',n:['Intermediate · 14 days','इंटरमीडिएट · 14 दिन'],d:['surya','dand','full','jj','plank','hiit',null,'surya','dand','lower','jj','plank','hiit','full']},
+ {id:'adv14',lvl:'adv',n:['Advanced · 14 days','एडवांस · 14 दिन'],d:['dandPro','hiitPro','postrun','plankPro','suryaPro','hiitPro',null,'dandPro','hiitPro','lower','plankPro','suryaPro','hiitPro','full']},
+ {id:'split14',lvl:'mid',n:['Splits in 14 days','14 दिन में स्प्लिट्स'],d:['splits_a','splits_b','full','splits_a','splits_b',null,'splits_a','splits_b','full','splits_a','splits_b',null,'splits_a','splits_b']}
+];
+var progDone=S.get('prog',{});
+function wById(id){return WORKOUTS.filter(function(x){return x.id===id})[0]}
+function markProg(wid){PROGS.forEach(function(p){for(var i=0;i<p.d.length;i++){if(p.d[i]===wid&&!progDone[p.id+'_'+i]){progDone[p.id+'_'+i]=1;if(p.d.every(function(x,j){return x===null||progDone[p.id+'_'+j]}))notify(B('Program complete: ','प्रोग्राम पूरा: ')+L2(p.n),'🎉');S.set('prog',progDone);return}}})}
+v6AfterWorkout=function(){var id=run&&run.w.id;if(id)markProg(id);setTimeout(function(){checkAch()},900)};
+
+/* ---- strength / gym log ---- */
+var gymLog=S.get('gym',{}),gs=null,rtEnd=0,rtT=null;
+var GEX=[['Bench press','बेंच प्रेस'],['Incline dumbbell press','इनक्लाइन डम्बल प्रेस'],['Shoulder press','शोल्डर प्रेस'],['Lateral raise','लेटरल रेज़'],['Triceps pushdown','ट्राइसेप्स पुशडाउन'],['Push-ups','पुश-अप्स'],
+ ['Lat pulldown','लैट पुलडाउन'],['Barbell row','बारबेल रो'],['Seated cable row','सीटेड केबल रो'],['Pull-ups','पुल-अप्स'],['Biceps curl','बाइसेप्स कर्ल'],['Hammer curl','हैमर कर्ल'],['Face pull','फेस पुल'],
+ ['Squat','स्क्वाट'],['Leg press','लेग प्रेस'],['Romanian deadlift','रोमानियन डेडलिफ्ट'],['Deadlift','डेडलिफ्ट'],['Lunges','लंजेस'],['Leg curl','लेग कर्ल'],['Leg extension','लेग एक्सटेंशन'],['Calf raise','काफ रेज़'],['Hip thrust','हिप थ्रस्ट'],['Crunches','क्रंचेस']];
+var GTPL=[['Push','पुश',[0,1,2,3,4]],['Pull','पुल',[6,7,8,10,12]],['Legs','लेग्स',[13,14,15,19,20]],['Full body','फुल बॉडी',[13,0,7,2,10]],['Upper','अपर',[0,7,2,6,10,4]],['Lower','लोअर',[13,15,17,18,20]]];
+function gname(n){for(var i=0;i<GEX.length;i++)if(GEX[i][0]===n)return L2(GEX[i]);return n}
+function e1rm(s){return s.w>0?s.w*(1+s.r/30):0}
+function gymBest(){var b={};Object.keys(gymLog).forEach(function(k){gymLog[k].forEach(function(x){x.sets.forEach(function(s){var o=b[x.n]||(b[x.n]={w:0,r:0,e:0,d:k,vol:0});if(s.w>o.w||(s.w===o.w&&s.r>o.r)){o.w=s.w;o.r=s.r;o.d=k}o.e=Math.max(o.e,e1rm(s))})})});return b}
+function lastOf(n){var ks=Object.keys(gymLog).sort().reverse(),i,j;for(i=0;i<ks.length;i++)for(j=0;j<gymLog[ks[i]].length;j++)if(gymLog[ks[i]][j].n===n)return gymLog[ks[i]][j].sets[gymLog[ks[i]][j].sets.length-1];return null}
+function gymStart(tpl){gs={t0:Date.now(),ex:(tpl||[]).map(function(i){return {n:GEX[i][0],sets:[{r:10,w:0}]}})}}
+function rtStart(sec){rtEnd=Date.now()+sec*1000;clearInterval(rtT);rtT=setInterval(rtTick,250);rtTick()}
+function rtTick(){var l=Math.ceil((rtEnd-Date.now())/1000),b=$('#rtBar');if(l<=0){clearInterval(rtT);rtEnd=0;try{beep(880,.35);vib([200,80,200])}catch(e){}if(b)b.innerHTML='';toast('⏱ '+B('Rest over, next set!','आराम खत्म, अगला सेट!'));return}if(b)b.innerHTML='<div class="rtb"><b class="num">'+mmss(l)+'</b> '+B('rest','आराम')+' <button type="button" class="chip" data-act="rtStop">'+B('Skip','स्किप')+'</button></div>'}
+function gymSave(){
+  if(!gs)return;var ex=gs.ex.map(function(x){return {n:x.n,sets:x.sets.filter(function(s){return s.r>0})}}).filter(function(x){return x.sets.length});
+  if(!ex.length){toast(B('Add at least one set','कम से कम एक सेट जोड़ो'));return}
+  var best=gymBest(),prs=[];ex.forEach(function(x){var b=best[x.n],m=Math.max.apply(null,x.sets.map(e1rm));if(m>0&&(!b||m>b.e+0.01))prs.push(x.n)});
+  var k=dkey();if(!gymLog[k])gymLog[k]=[];ex.forEach(function(x){gymLog[k].push(x)});S.set('gym',gymLog);
+  var min=Math.max(1,Math.round((Date.now()-gs.t0)/60000)),kc=Math.round(5*(profile?profile.weight:60)*min/60);
+  if(!wlogs[k])wlogs[k]=[];wlogs[k].push({id:'gym',name:'Strength',min:min,kcal:kc});S.set('workouts',wlogs);
+  prs.forEach(function(n){notify(B('New personal record: ','नया पर्सनल रिकॉर्ड: ')+gname(n),'🏆')});
+  toast(prs.length?'🏆 '+B('New PR: ','नया PR: ')+prs.map(gname).join(', '):B('Workout saved','वर्कआउट सेव'));if(prs.length)confetti();
+  gs=null;clearInterval(rtT);rtEnd=0;checkAch();drawPanel();
+}
+
+/* ---- fiber (estimate) ---- */
+var FIB=[[/dal|rajma|chole|chana|chickpea|lobia|usal|moong|toor|masoor|urad|sprouts|sattu|soya|ragi|bajra|jowar|oats|dalia|muesli|quinoa|khichdi|whole/i,.025],[/sabzi|bhindi|palak|saag|bharta|gobi|veg|salad|karela|lauki|tinda|turai|matar|cabbage|beet|carrot|cucumber|tomato|mushroom|kaddu|arbi|methi|sambar|rasam/i,.03],
+ [/apple|banana|orange|guava|papaya|pear|kiwi|mango|pomegranate|grapes|plum|amla|pineapple|jackfruit|chikoo|muskmelon|watermelon|strawberr|dates|anjeer|raisins/i,.035],[/roti|chapati|phulka|paratha|thepla|bhakri|missi|multigrain|brown|khakra|idli|dosa|poha|upma|chilla/i,.015],
+ [/almond|walnut|peanut|cashew|pistachio|chia|flax|seeds|makhana/i,.02]];
+function fiberOf(e){var n=(e.nm||'');for(var i=0;i<FIB.length;i++)if(FIB[i][0].test(n))return e.k*FIB[i][1];return e.k*.002}
+function fiberDay(k){return dayList(k).reduce(function(a,e){return a+fiberOf(e)},0)}
+
+/* ---- meal planner (rule-based) ---- */
+var mpSeed=0,mpVeg=true;
+var MP={b:[[['Besan chilla',.6],['Curd / dahi',.25],['Banana',.15]],[['Poha',.6],['Sprouts',.25],['Apple',.15]],[['Oats with milk',.6],['Almonds',.2],['Banana',.2]],[['Moong dal chilla',.6],['Curd / dahi',.25],['Guava',.15]],[['Idli',.55],['Sambar',.3],['Papaya',.15]]],
+ bn:[[['Omelette',.45],['Brown bread',.35],['Orange',.2]],[['Boiled egg',.35],['Poha',.5],['Apple',.15]]],
+ l:[[['Roti',.35],['Dal',.25],['Mixed veg sabzi',.2],['Curd / dahi',.12],['Mixed salad',.08]],[['Rice, cooked',.4],['Rajma',.35],['Mixed salad',.1],['Curd / dahi',.15]],[['Roti',.3],['Paneer sabzi',.35],['Bhindi sabzi',.2],['Mixed salad',.15]],[['Roti',.35],['Chole',.35],['Cabbage sabzi',.15],['Mixed salad',.15]]],
+ ln:[[['Roti',.3],['Chicken curry',.4],['Mixed salad',.1],['Dal',.2]],[['Rice, cooked',.4],['Fish curry',.35],['Mixed veg sabzi',.15],['Curd / dahi',.1]]],
+ s:[[['Roasted chana',.5],['Apple',.5]],[['Makhana, roasted',.5],['Masala chai, no sugar',.5]],[['Sprouts',.6],['Guava',.4]],[['Peanuts, roasted',.4],['Banana',.6]]],
+ d:[[['Roti',.35],['Dal tadka',.3],['Lauki sabzi',.2],['Mixed salad',.15]],[['Khichdi',.6],['Curd / dahi',.2],['Mixed salad',.2]],[['Roti',.3],['Matar paneer',.4],['Cabbage sabzi',.2],['Mixed salad',.1]],[['Roti',.35],['Moong dal',.3],['Baingan bharta',.25],['Mixed salad',.1]]],
+ dn:[[['Roti',.3],['Egg curry',.4],['Mixed salad',.15],['Dal',.15]],[['Grilled chicken breast',.45],['Jeera rice',.3],['Mixed salad',.25]]]};
+function foodByName(n){return FOODS.filter(function(f){return f.n===n})[0]}
+function mealPlan(){
+  var K=profile.t.kcal,sp=[['breakfast',.25,'b'],['lunch',.35,'l'],['snacks',.1,'s'],['dinner',.3,'d']],out=[];
+  sp.forEach(function(m,i){
+    var pool=MP[m[2]].slice();if(!mpVeg&&MP[m[2]+'n'])pool=pool.concat(MP[m[2]+'n']);
+    var tpl=pool[(mpSeed+i*2)%pool.length],items=[];
+    tpl.forEach(function(it){var f=foodByName(it[0]);if(!f)return;var g=it[1]*K*m[1]/(f.k/f.g),us=unitsFor(f),u=us[0],q=Math.max(.5,Math.round(g/u.g*2)/2),gg=q*u.g;items.push({f:f,q:q,u:u,e:calcEntry(f,gg,f.o>0?2:0)})});
+    out.push({meal:m[0],items:items,k:items.reduce(function(a,x){return a+x.e.k},0),p:items.reduce(function(a,x){return a+x.e.p},0)});
+  });return out;
+}
+function mpLog(){
+  var pl=mealPlan(),ids=[];if(!logs[today])logs[today]=[];
+  pl.forEach(function(m){m.items.forEach(function(x){var id=Date.now()+Math.random();ids.push(id);logs[today].push({id:id,nm:x.f.n,hn:x.f.h,meal:m.meal,q:x.q,u:x.u.id,oi:x.f.o>0?2:-1,k:x.e.k,p:x.e.p,c:x.e.c,f:x.e.f})})});
+  S.set('logs',logs);var r={ids:ids,k:today};toast(B('Plan added to today','प्लान आज में जोड़ा'),T('undo'),function(){undoAdd(r);if(tab==='home'||tab==='log')renderAll()});checkAch();
+}
+
+/* ---- calendar, reports ---- */
+var calM=null;
+function activeDay(k){return dayWorkoutMin(k)>0||(gymLog[k]&&gymLog[k].length>0)}
+function calHtml(){
+  if(!calM){var d=parseKey(today);calM={y:d.getFullYear(),m:d.getMonth()}}
+  var first=new Date(calM.y,calM.m,1),days=new Date(calM.y,calM.m+1,0).getDate(),off=(first.getDay()+6)%7,cells='',act=0,i,wd=LANG==='hi'?['सो','मं','बु','गु','शु','श','र']:['M','T','W','T','F','S','S'];
+  for(i=0;i<off;i++)cells+='<i></i>';
+  for(i=1;i<=days;i++){var k=calM.y+'-'+pad2(calM.m+1)+'-'+pad2(i),on=activeDay(k);if(on)act++;cells+='<b class="'+(on?'on':'')+(k===today?' now':'')+'" title="'+dayWorkoutMin(k)+' min">'+i+'</b>'}
+  return '<div class="row between"><button type="button" class="ib" data-act="calNav" data-d="-1" aria-label="'+B('Previous month','पिछला महीना')+'">&lsaquo;</button><b>'+first.toLocaleDateString(LANG==='hi'?'hi-IN':'en-IN',{month:'long',year:'numeric'})+'</b><button type="button" class="ib" data-act="calNav" data-d="1" aria-label="'+B('Next month','अगला महीना')+'">&rsaquo;</button></div>'+
+   '<div class="cal">'+wd.map(function(x){return '<span>'+x+'</span>'}).join('')+cells+'</div><p class="small muted">'+B(act+' active days this month','इस महीने '+act+' एक्टिव दिन')+'</p>';
+}
+function prHtml(){
+  var b=gymBest(),ks=Object.keys(b).sort(function(x,y){return b[y].e-b[x].e}).slice(0,6),h='';
+  var bestW=0,bestN='';Object.keys(wlogs).forEach(function(k){wlogs[k].forEach(function(w){if(w.min>bestW){bestW=w.min;bestN=w.name}})});
+  var ls=0,cur=0,all=Object.keys(logs).filter(function(k){return logs[k].length}).sort();all.forEach(function(k,i){cur=(i&&addDays(all[i-1],1)===k)?cur+1:1;ls=Math.max(ls,cur)});
+  h+='<div class="sr"><div class="ic">🔥</div><div class="grow"><b>'+B('Longest logging streak','सबसे लंबी स्ट्रीक')+'</b></div><b class="num">'+Math.max(ls,streak())+' '+B('days','दिन')+'</b></div>';
+  if(bestW)h+='<div class="sr"><div class="ic">⏱️</div><div class="grow"><b>'+B('Longest workout','सबसे लंबा वर्कआउट')+'</b><div class="small muted">'+esc(bestN)+'</div></div><b class="num">'+bestW+' '+T('min')+'</b></div>';
+  ks.forEach(function(n){var o=b[n];h+='<div class="sr"><div class="ic">🏆</div><div class="grow"><b>'+esc(gname(n))+'</b><div class="small muted">'+esc(fmtDay(o.d))+' · '+B('est. 1RM ','अनुमानित 1RM ')+r0(o.e)+' kg</div></div><b class="num">'+o.w+' kg × '+o.r+'</b></div>'});
+  if(!ks.length)h+='<p class="small muted">'+B('Log strength sets to see exercise PRs.','एक्सरसाइज़ PR देखने के लिए स्ट्रेंथ सेट लॉग करो।')+'</p>';
+  return h;
+}
+var repN=7;
+function report(n){
+  var Tg=profile.t,ks=[],i;for(i=0;i<n;i++)ks.push(addDays(today,-i));
+  var lg=ks.filter(function(k){return dayList(k).length}),kc=0,pr=0,fb=0,onT=0,mins=0,burn=0,ses=0,wd=0,act=0;
+  lg.forEach(function(k){var d=sumDay(k);kc+=d.k;pr+=d.p;fb+=fiberDay(k);if(Math.abs(d.k-Tg.kcal)<=Tg.kcal*.1)onT++});
+  ks.forEach(function(k){(wlogs[k]||[]).forEach(function(w){mins+=w.min;burn+=w.kcal;ses++});if(waterMl(k)>=Tg.water*1000)wd++;if(activeDay(k))act++});
+  var wk=Object.keys(weights).sort().filter(function(k){return k>=ks[n-1]}),wc=wk.length>1?weights[wk[wk.length-1]]-weights[wk[0]]:null,n1=lg.length||1;
+  var goals=[wd>=Math.ceil(n*.7),act>=Math.ceil(n*(n===7?.5:.4)),lg.length>=Math.ceil(n*.7),lg.length&&pr/n1>=Tg.protein*.9].filter(Boolean).length;
+  return {n:n,ld:lg.length,kc:kc/n1,pr:pr/n1,fb:fb/n1,onT:onT,mins:mins,burn:burn,ses:ses,wd:wd,act:act,wc:wc,goals:goals};
+}
+function reportText(r){return 'FitBharat '+B(r.n===7?'weekly report':'monthly report',r.n===7?'साप्ताहिक रिपोर्ट':'मासिक रिपोर्ट')+'\n'+B('Days logged','लॉग दिन')+': '+r.ld+'/'+r.n+'\n'+B('Avg kcal','औसत kcal')+': '+r0(r.kc)+'\n'+B('Avg protein','औसत प्रोटीन')+': '+r0(r.pr)+' g\n'+B('Workouts','वर्कआउट')+': '+r.ses+' ('+r.mins+' min, ~'+r.burn+' kcal)\n'+B('Water goal days','पानी लक्ष्य दिन')+': '+r.wd+'\n'+B('Goals met','लक्ष्य पूरे')+': '+r.goals+'/4'}
+
+/* ---- panels (extend drawPanel) ---- */
+var _dp=drawPanel;
+drawPanel=function(){
+  var p=$('#panel'),k=p.dataset.kind,arg=p.dataset.arg,h='';
+  if(['progs','prog','gym','gymAdd','report','mplan','settings','help','privacy'].indexOf(k)<0)return _dp();
+  if(k==='progs'){
+    p.innerHTML=head(B('Programs','प्रोग्राम'))+'<div class="pb2">'+PROGS.map(function(g){var dn=g.d.filter(function(x,i){return progDone[g.id+'_'+i]}).length;return '<button type="button" class="card tap" style="text-align:left" data-act="progOpen" data-id="'+g.id+'"><div class="row between"><h2>'+esc(L2(g.n))+'</h2><span class="chip">'+T('lvl_'+g.lvl)+'</span></div><div class="chal"><div class="hd"><span class="small muted">'+B('Progress','प्रोग्रेस')+'</span><span class="num">'+dn+'/'+g.d.length+'</span></div><div class="pb"><b style="width:'+dn/g.d.length*100+'%"></b></div></div></button>'}).join('')+'<p class="small muted">'+B('Days tick off by themselves when you finish that day\'s workout. Rest days: tap to tick.','उस दिन का वर्कआउट पूरा होते ही दिन अपने आप टिक हो जाता है। रेस्ट डे पर टैप करके टिक करो।')+'</p></div>';
+  }else if(k==='prog'){
+    var g=PROGS.filter(function(x){return x.id===arg})[0];
+    p.innerHTML=head(L2(g.n))+'<div class="pb2"><div class="card" style="padding:8px 14px">'+g.d.map(function(id,i){var w=id?wById(id):null,dn=progDone[g.id+'_'+i];return '<button type="button" class="lrow" data-act="progDay" data-p="'+g.id+'" data-i="'+i+'"><div class="fg2" style="display:flex;align-items:center;justify-content:center;font-weight:800">'+(dn?'✅':B('D','दिन ')+(i+1))+'</div><div class="tx"><b>'+(w?esc(L2(w.n)):B('Rest day','रेस्ट डे'))+'</b><span>'+(w?B('~'+Math.max(1,Math.round(totalSec(w)/60))+' min · tap to start','~'+Math.max(1,Math.round(totalSec(w)/60))+' मिनट · शुरू करने के लिए टैप'):B('Recover, walk, drink water','आराम, वॉक, पानी'))+'</span></div></button>'}).join('')+'</div>'+
+      (g.id==='split14'?'<p class="small muted">'+B('Warm up first, never force a stretch, stop if you feel sharp pain. Results vary by person and not everyone reaches full splits in 14 days.','पहले वार्म-अप करो, स्ट्रेच ज़बरदस्ती मत करो, तेज़ दर्द हो तो रुको। नतीजे हर व्यक्ति में अलग होते हैं, हर कोई 14 दिन में पूरी स्प्लिट्स नहीं कर पाता।')+'</p>':'')+'</div>';
+  }else if(k==='gym'){
+    var best=gymBest(),hist=Object.keys(gymLog).sort().reverse().slice(0,5);
+    if(!gs)p.innerHTML=head(B('Strength log','स्ट्रेंथ लॉग'))+'<div class="pb2"><div class="card"><h2>'+B('Start a session','सेशन शुरू करो')+'</h2><div class="seg">'+GTPL.map(function(t,i){return '<button type="button" data-act="gymTpl" data-i="'+i+'">'+L2(t)+'</button>'}).join('')+'<button type="button" data-act="gymTpl" data-i="-1">'+B('Empty','खाली')+'</button></div><p class="small muted">'+B('Gym and home weights. Exercises here are text-only (no animation).','जिम और घर के वज़न। यहाँ एक्सरसाइज़ सिर्फ टेक्स्ट में हैं (एनिमेशन नहीं)।')+'</p></div>'+
+      '<div class="card"><h2>🏆 '+B('Personal records','पर्सनल रिकॉर्ड')+'</h2>'+prHtml()+'</div>'+
+      (hist.length?'<div class="card"><h2>'+B('History','हिस्ट्री')+'</h2>'+hist.map(function(k){return '<div class="ni"><div><b>'+esc(fmtDay(k))+'</b>'+gymLog[k].map(function(x){return '<small>'+esc(gname(x.n))+': '+x.sets.map(function(s){return s.w+'×'+s.r}).join(', ')+'</small>'}).join('')+'</div></div>'}).join('')+'</div>':'')+'</div>';
+    else p.innerHTML=head(B('Strength session','स्ट्रेंथ सेशन'))+'<div class="pb2"><div id="rtBar"></div>'+gs.ex.map(function(x,xi){var l=lastOf(x.n);return '<div class="card"><div class="row between"><h2>'+esc(gname(x.n))+'</h2><button type="button" class="ib" data-act="gymRmEx" data-x="'+xi+'" aria-label="'+B('Remove','हटाओ')+'">&times;</button></div>'+(l?'<p class="small muted">'+B('Last: ','पिछली बार: ')+l.w+' kg × '+l.r+'</p>':'')+
+      x.sets.map(function(s,si){return '<div class="row"><b class="num" style="width:26px">'+(si+1)+'</b><label class="grow"><span>kg</span><input type="number" min="0" max="500" step="0.5" inputmode="decimal" value="'+s.w+'" data-gx="'+xi+'" data-gs="'+si+'" data-gf="w"></label><label class="grow"><span>'+B('reps','रेप्स')+'</span><input type="number" min="0" max="100" inputmode="numeric" value="'+s.r+'" data-gx="'+xi+'" data-gs="'+si+'" data-gf="r"></label><button type="button" class="ib" data-act="gymSet" data-x="'+xi+'" data-s="'+si+'" aria-label="'+B('Set done, start rest','सेट पूरा, आराम शुरू')+'">✓</button></div>'}).join('')+
+      '<button type="button" class="btn ghost sm" data-act="gymAddSet" data-x="'+xi+'">+ '+B('Set','सेट')+'</button></div>'}).join('')+
+      '<div class="seg"><span class="small muted" style="align-self:center">'+B('Rest','आराम')+':</span>'+[45,60,90,120].map(function(s){return '<button type="button" data-act="rtGo" data-s="'+s+'">'+s+'s</button>'}).join('')+'</div>'+
+      '<button type="button" class="btn ghost" data-act="openGymAdd">+ '+B('Add exercise','एक्सरसाइज़ जोड़ो')+'</button><button type="button" class="btn" data-act="gymSave">'+B('Finish & save','खत्म करके सेव')+'</button><button type="button" class="btn ghost" data-act="gymCancel">'+B('Discard','रद्द करो')+'</button></div>';
+  }else if(k==='gymAdd'){
+    p.innerHTML=head(B('Add exercise','एक्सरसाइज़ जोड़ो'))+'<div class="pb2"><div class="row"><input id="gCustom" maxlength="30" placeholder="'+B('Custom exercise name','अपनी एक्सरसाइज़ का नाम')+'"><button type="button" class="btn sm" data-act="gymCustom">+</button></div><div class="card" style="padding:8px 14px">'+GEX.map(function(g,i){return '<button type="button" class="lrow" data-act="gymPick" data-i="'+i+'"><div class="tx"><b>'+L2(g)+'</b></div><span style="font-size:1.4rem">＋</span></button>'}).join('')+'</div></div>';
+  }else if(k==='report'){
+    var r=report(repN),pc=[r.ld/r.n,r.act/r.n,r.wd/r.n,r.goals/4];
+    p.innerHTML=head(B('Reports','रिपोर्ट'))+'<div class="pb2"><div class="tabs">'+[7,30].map(function(n){return '<button type="button" data-act="repN" data-n="'+n+'" aria-pressed="'+(repN===n)+'">'+B(n===7?'Weekly':'Monthly',n===7?'साप्ताहिक':'मासिक')+'</button>'}).join('')+'</div>'+
+     '<div class="tri"><div class="t">'+miniRing(pc[0],'#C6F36A')+'<b>'+r.ld+'/'+r.n+'</b><span>'+B('days logged','दिन लॉग')+'</span></div><div class="t">'+miniRing(pc[1],'#5AA2FF')+'<b>'+r.act+'/'+r.n+'</b><span>'+B('active days','एक्टिव दिन')+'</span></div><div class="t">'+miniRing(pc[3],'#F5C542')+'<b>'+r.goals+'/4</b><span>'+B('goals met','लक्ष्य पूरे')+'</span></div></div>'+
+     '<div class="card"><div class="sr"><div class="grow">'+B('Avg calories / day','औसत कैलोरी / दिन')+'</div><b class="num">'+r0(r.kc)+' / '+profile.t.kcal+'</b></div><div class="sr"><div class="grow">'+B('Days within 10% of target','टारगेट के 10% के अंदर दिन')+'</div><b class="num">'+r.onT+'</b></div><div class="sr"><div class="grow">'+B('Avg protein','औसत प्रोटीन')+'</div><b class="num">'+r0(r.pr)+' / '+profile.t.protein+' g</b></div><div class="sr"><div class="grow">'+B('Avg fiber (estimate)','औसत फाइबर (अनुमान)')+'</div><b class="num">~'+r0(r.fb)+' g</b></div>'+
+     '<div class="sr"><div class="grow">'+B('Workouts','वर्कआउट')+'</div><b class="num">'+r.ses+' · '+r.mins+' '+T('min')+'</b></div><div class="sr"><div class="grow">'+B('Calories burned (estimate)','कैलोरी बर्न (अनुमान)')+'</div><b class="num">~'+r.burn+'</b></div><div class="sr"><div class="grow">'+B('Water goal days','पानी लक्ष्य दिन')+'</div><b class="num">'+r.wd+'/'+r.n+'</b></div>'+(r.wc!==null?'<div class="sr"><div class="grow">'+B('Weight change','वज़न बदलाव')+'</div><b class="num">'+(r.wc>0?'+':'')+r1(r.wc)+' kg</b></div>':'')+'</div>'+
+     '<div class="card"><h2>'+B('Calories','कैलोरी')+'</h2>'+barChart(lastDays(r.n,function(k){return r0(sumDay(k).k)}),profile.t.kcal,'cal')+'</div><button type="button" class="btn" data-act="repShare">'+B('Copy / share report','रिपोर्ट कॉपी / शेयर')+'</button></div>';
+  }else if(k==='mplan'){
+    var pl=mealPlan(),tk=pl.reduce(function(a,m){return a+m.k},0),tp=pl.reduce(function(a,m){return a+m.p},0);
+    p.innerHTML=head(B('Meal planner','मील प्लानर'))+'<div class="pb2"><div class="seg"><button type="button" data-act="mpVeg" data-v="1" aria-pressed="'+mpVeg+'">🥦 '+B('Vegetarian','शाकाहारी')+'</button><button type="button" data-act="mpVeg" data-v="0" aria-pressed="'+!mpVeg+'">🍗 '+B('Include non-veg','नॉन-वेज भी')+'</button></div>'+
+     '<div class="card"><p class="small muted">'+B('Estimated day plan built from your '+profile.t.kcal+' kcal target using the app\'s Indian food list. Values are estimates.','आपके '+profile.t.kcal+' kcal टारगेट से ऐप की भारतीय फूड लिस्ट के आधार पर अनुमानित प्लान। आँकड़े अनुमान हैं।')+'</p><b class="num">≈ '+r0(tk)+' kcal · '+r0(tp)+' g '+B('protein','प्रोटीन')+'</b>'+(tp<profile.t.protein*.8?'<p class="small muted">'+B('Protein is below your '+profile.t.protein+' g target. Add paneer, eggs, curd, soya chunks or whey to close the gap.','प्रोटीन आपके '+profile.t.protein+' g टारगेट से कम है। कमी पूरी करने के लिए पनीर, अंडा, दही, सोया चंक्स या व्हे जोड़ो।')+'</p>':'')+'</div>'+
+     pl.map(function(m){return '<div class="card"><div class="row between"><h2>'+T(m.meal)+'</h2><span class="num muted small">'+r0(m.k)+' kcal</span></div>'+m.items.map(function(x){return '<div class="sr"><div class="grow">'+esc(fname(x.f))+'</div><span class="num muted small">'+qtxt(x.q)+' '+(x.u.id==='g'?'g':uLabel(x.u.id).toLowerCase())+' · '+r0(x.e.k)+'</span></div>'}).join('')+'</div>'}).join('')+
+     '<div class="rowb"><button type="button" class="btn ghost" data-act="mpNew">🔄 '+B('Another plan','दूसरा प्लान')+'</button><button type="button" class="btn" data-act="mpLog">'+B('Add all to today','सब आज में जोड़ो')+'</button></div><p class="small muted">'+B('General guidance, not a medical diet. If you have diabetes, kidney or other conditions, ask your doctor or dietitian.','सामान्य जानकारी है, मेडिकल डाइट नहीं। डायबिटीज़, किडनी या कोई और बीमारी हो तो डॉक्टर/डाइटीशियन से पूछो।')+'</p></div>';
+  }else if(k==='settings'){
+    var th=document.documentElement.getAttribute('data-theme'),dark=th?th==='dark':window.matchMedia('(prefers-color-scheme: dark)').matches,big=document.documentElement.classList.contains('big');
+    function sw(i,t,on,a){return '<div class="sr"><div class="ic">'+i+'</div><div class="grow"><h2>'+t+'</h2></div><button type="button" class="switch" role="switch" aria-checked="'+on+'" aria-label="'+esc(t)+'" data-act="'+a+'"></button></div>'}
+    p.innerHTML=head(B('Settings','सेटिंग्स'))+'<div class="pb2"><div class="card"><div class="sr"><div class="ic">🌐</div><div class="grow"><h2>'+T('lang')+'</h2></div><div class="seg" style="flex:none"><button type="button" data-act="lang" data-v="en" aria-pressed="'+(LANG==='en')+'">English</button><button type="button" data-act="lang" data-v="hi" aria-pressed="'+(LANG==='hi')+'">हिन्दी</button></div></div>'+
+     sw('🌙',T('dark'),dark,'setTheme')+sw('🔊',T('voice'),voiceOn,'setVoice')+sw('🔠',B('Larger text','बड़ा टेक्स्ट'),big,'setBig')+'</div>'+
+     '<div class="card"><button type="button" class="btn ghost" data-act="panel" data-p="notif">⏰ '+B('Reminders & notifications','रिमाइंडर और सूचनाएँ')+'</button><button type="button" class="btn ghost" data-act="editGoals">🎯 '+B('Edit profile & goals','प्रोफ़ाइल और लक्ष्य बदलो')+'</button></div>'+
+     '<div class="card"><h2>💾 '+B('Backup & restore','बैकअप और रिस्टोर')+'</h2><p class="small muted">'+B('Your data lives only on this phone. Save a file to move it or keep it safe.','आपका डेटा सिर्फ इसी फोन में है। इसे सुरक्षित रखने या दूसरे फोन में ले जाने के लिए फाइल सेव करो।')+'</p><div class="grid2"><button type="button" class="btn ghost" data-act="bkFile">'+B('Save file','फाइल सेव')+'</button><label class="btn ghost" style="cursor:pointer;flex-direction:row">'+B('Restore file','फाइल से रिस्टोर')+'<input id="bkIn" type="file" accept="application/json,.json" hidden></label></div></div>'+
+     '<div class="card"><h2>💳 '+B('Plan','प्लान')+'</h2><p>'+B('Free forever. No subscription, no ads, no account.','हमेशा फ्री। कोई सब्सक्रिप्शन, विज्ञापन या अकाउंट नहीं।')+'</p></div>'+
+     '<div class="card"><button type="button" class="btn ghost" data-act="panel" data-p="help">❓ '+B('Help & support','मदद और सपोर्ट')+'</button><button type="button" class="btn ghost" data-act="panel" data-p="privacy">🔒 '+B('Privacy & security','प्राइवेसी और सिक्योरिटी')+'</button></div><p class="small muted">FitBharat v6</p></div>';
+  }else if(k==='help'){
+    var FAQ=[[B('How are calories calculated?','कैलोरी कैसे निकलती है?'),B('Each food has typical values per 100 g from common Indian food tables, scaled to your portion. They are estimates; homes, oil and recipes differ.','हर खाने की आम भारतीय फूड टेबल जैसी प्रति 100 g वैल्यू है, जो आपकी मात्रा के हिसाब से बदलती है। ये अनुमान हैं; घर, तेल और रेसिपी अलग होती हैं।')],
+     [B('Is my data safe?','क्या मेरा डेटा सुरक्षित है?'),B('Everything stays on your phone. There is no account and nothing is uploaded.','सब कुछ आपके फोन में रहता है। कोई अकाउंट नहीं और कुछ अपलोड नहीं होता।')],
+     [B('How do I install the app?','ऐप कैसे इंस्टॉल करूँ?'),B('Chrome: menu, then Add to Home screen / Install app. iPhone Safari: Share, then Add to Home Screen.','Chrome: मेनू में Add to Home screen / Install app। iPhone Safari: Share फिर Add to Home Screen।')],
+     [B('Why did a reminder not appear?','रिमाइंडर क्यों नहीं आया?'),B('Reminders work while the app is open or recently used, and need notification permission. A server is needed for true background alerts.','रिमाइंडर तब चलते हैं जब ऐप खुला हो या हाल में इस्तेमाल हुआ हो, और नोटिफिकेशन की अनुमति चाहिए। असली बैकग्राउंड अलर्ट के लिए सर्वर चाहिए।')],
+     [B('I changed phone. What now?','फोन बदल लिया, अब?'),B('Settings, then Save file on the old phone, and Restore file on the new one.','पुराने फोन में Settings → फाइल सेव, नए फोन में फाइल से रिस्टोर।')],
+     [B('Can exercises treat a medical problem?','क्या एक्सरसाइज़ से बीमारी ठीक होती है?'),B('No. The plans are general wellness. For pain, injury, pregnancy or any condition, check with a doctor first.','नहीं। प्लान सामान्य वेलनेस के लिए हैं। दर्द, चोट, प्रेगनेंसी या कोई बीमारी हो तो पहले डॉक्टर से पूछो।')]];
+    p.innerHTML=head(B('Help & support','मदद और सपोर्ट'))+'<div class="pb2"><div class="card">'+FAQ.map(function(f){return '<details><summary>'+esc(f[0])+'</summary><p class="small muted" style="margin-top:6px">'+esc(f[1])+'</p></details>'}).join('')+'</div><div class="card"><h2>'+B('Report a problem','समस्या बताओ')+'</h2><p class="small muted">'+B('Open an issue and tell us what happened:','इश्यू खोलकर बताओ क्या हुआ:')+'</p><a class="btn ghost" href="https://github.com/sharmapankaj54459-cyber/fitbharat/issues" target="_blank" rel="noopener">GitHub issues</a></div></div>';
+  }else if(k==='privacy'){
+    p.innerHTML=head(B('Privacy & security','प्राइवेसी और सिक्योरिटी'))+'<div class="pb2"><div class="card"><ul style="margin:0;padding-left:18px;display:flex;flex-direction:column;gap:8px"><li>'+B('No account, no login, no tracking, no ads.','कोई अकाउंट, लॉगिन, ट्रैकिंग या विज्ञापन नहीं।')+'</li><li>'+B('Your meals, workouts, weight and photos are stored only in this browser on your phone.','आपका खाना, वर्कआउट, वज़न और फोटो सिर्फ आपके फोन के इस ब्राउज़र में रहते हैं।')+'</li><li>'+B('Clearing browser data or uninstalling deletes them, so keep a backup file.','ब्राउज़र डेटा साफ करने या अनइंस्टॉल करने पर ये मिट जाते हैं, इसलिए बैकअप फाइल रखो।')+'</li><li>'+B('Voice and reminders use your phone\'s own features.','वॉइस और रिमाइंडर आपके फोन के अपने फीचर इस्तेमाल करते हैं।')+'</li></ul><a href="privacy.html" style="color:var(--acc-text)">'+T('privacy')+'</a></div>'+
+     '<div class="card"><h2>🗑 '+B('Delete all my data','मेरा सारा डेटा मिटाओ')+'</h2><button type="button" class="btn danger" id="delAll" data-act="delAll">'+B('Delete everything','सब मिटाओ')+'</button></div></div>';
+  }
+};
+var delArm=false;
+function bkFile(){
+  var o={v:2,t:Date.now()};KEYS.forEach(function(k){o[k]=S.get(k,null)});o.gym=gymLog;o.prog=progDone;
+  var b=new Blob([JSON.stringify(o)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='fitbharat-backup-'+dkey()+'.json';document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},500);toast(B('Backup saved','बैकअप सेव हो गया'))}
+function bkRestore(file){
+  if(!file)return;var fr=new FileReader();fr.onload=function(){try{var o=JSON.parse(fr.result);if(!o||!o.profile)throw 0;KEYS.concat(['gym','prog']).forEach(function(k){if(o[k]!=null)S.set(k,o[k])});toast(B('Restored. Reloading…','रिस्टोर हो गया। रीलोड…'));setTimeout(function(){location.reload()},900)}catch(e){toast(B('That file is not a FitBharat backup','ये FitBharat बैकअप फाइल नहीं है'))}};fr.readAsText(file)}
+
+/* ---- tab entry points ---- */
+function addBar(screen,html){var el=$(screen),d=document.createElement('div');d.className='rowb';d.innerHTML=html;var f=el.firstElementChild;if(f&&f.nextSibling)el.insertBefore(d,f.nextSibling);else el.appendChild(d)}
+var _rw=renderWorkouts;renderWorkouts=function(){_rw();addBar('#s-workouts','<button type="button" class="btn ghost" data-act="panel" data-p="progs">📅 '+B('Programs','प्रोग्राम')+'</button><button type="button" class="btn ghost" data-act="panel" data-p="gym">🏋️ '+B('Strength log','स्ट्रेंथ लॉग')+'</button><button type="button" class="btn ghost" data-act="panel" data-p="lib">📚 '+B('Library','लाइब्रेरी')+'</button><button type="button" class="btn ghost" data-act="panel" data-p="builder">🛠️ '+B('Build','बनाओ')+'</button>')};
+var _rl=renderLog;renderLog=function(){_rl();var fb=fiberDay(logDate);addBar('#s-log','<button type="button" class="btn ghost" data-act="panel" data-p="mplan">🤖 '+B('AI meal planner','AI मील प्लानर')+'</button><div class="chip" style="align-self:center">🌾 '+B('Fiber ~','फाइबर ~')+r0(fb)+' / 30 g '+B('(est.)','(अनुमान)')+'</div>')};
+var _rp2=renderProfile;renderProfile=function(){_rp2();var c=document.createElement('div');c.className='card';c.innerHTML='<h2>🧭 '+B('More','और')+'</h2><div class="rowb"><button type="button" class="btn ghost" data-act="panel" data-p="settings">⚙️ '+B('Settings','सेटिंग्स')+'</button><button type="button" class="btn ghost" data-act="panel" data-p="help">❓ '+B('Help','मदद')+'</button><button type="button" class="btn ghost" data-act="panel" data-p="privacy">🔒 '+B('Privacy','प्राइवेसी')+'</button><button type="button" class="btn ghost" data-act="panel" data-p="report">📄 '+B('Reports','रिपोर्ट')+'</button></div>';var el=$('#s-profile'),ph=el.querySelector('.phero');if(ph&&ph.nextSibling)el.insertBefore(c,ph.nextSibling)};
+var _rg=renderProgress;renderProgress=function(){_rg();var el=$('#s-progress'),first=el.children[2],n=pgRange,burn=lastDays(n,function(k){return (wlogs[k]||[]).reduce(function(a,w){return a+w.kcal},0)});
+  var d1=document.createElement('div');d1.className='card';d1.innerHTML='<h2>🗓 '+B('Workout calendar','वर्कआउट कैलेंडर')+'</h2>'+calHtml();
+  var d2=document.createElement('div');d2.className='card';d2.innerHTML='<h2>🔥 '+B('Calories burned (estimate)','कैलोरी बर्न (अनुमान)')+'</h2>'+barChart(burn);
+  var d3=document.createElement('div');d3.className='card';d3.innerHTML='<div class="row between"><h2>🏆 '+B('Personal records','पर्सनल रिकॉर्ड')+'</h2><button type="button" class="chip" data-act="panel" data-p="gym">'+B('Strength log','स्ट्रेंथ लॉग')+'</button></div>'+prHtml();
+  var d4=document.createElement('div');d4.className='rowb';d4.innerHTML='<button type="button" class="btn ghost" data-act="panel" data-p="report">📄 '+B('Weekly & monthly reports','साप्ताहिक और मासिक रिपोर्ट')+'</button>';
+  el.insertBefore(d4,el.children[2]);el.insertBefore(d2,el.children[6]);el.insertBefore(d1,el.children[8]);el.insertBefore(d3,el.lastElementChild);
+  var fcard=document.createElement('div');fcard.className='card';fcard.innerHTML='<h2>🌾 '+B('Fiber (estimate)','फाइबर (अनुमान)')+'</h2>'+barChart(lastDays(n,function(k){return r0(fiberDay(k))}),30)+'<p class="small muted">'+B('Estimated from food type. Target about 30 g/day.','खाने के प्रकार से अनुमानित। लक्ष्य लगभग 30 g/दिन।')+'</p>';el.insertBefore(fcard,el.children[5])};
+
+/* ---- actions ---- */
+function v6bAct(a,el){
+  var d=el.dataset;
+  switch(a){
+    case 'progOpen':openPanel('prog',d.id);break;
+    case 'progDay':var g=PROGS.filter(function(x){return x.id===d.p})[0],id=g.d[+d.i];if(id){startWorkout(id)}else{var kk=d.p+'_'+d.i;if(progDone[kk])delete progDone[kk];else progDone[kk]=1;S.set('prog',progDone);drawPanel()}break;
+    case 'gymTpl':gymStart(+d.i>=0?GTPL[+d.i][2]:[]);drawPanel();break;
+    case 'gymAddSet':var x=gs.ex[+d.x],ls=x.sets[x.sets.length-1];x.sets.push({r:ls?ls.r:10,w:ls?ls.w:0});drawPanel();break;
+    case 'gymSet':rtStart(60);toast('✓ '+B('Set done. Rest started','सेट पूरा। आराम शुरू'));break;
+    case 'gymRmEx':gs.ex.splice(+d.x,1);drawPanel();break;
+    case 'openGymAdd':openPanelKeep('gymAdd');break;
+    case 'gymPick':gs.ex.push({n:GEX[+d.i][0],sets:[{r:10,w:(lastOf(GEX[+d.i][0])||{w:0}).w}]});openPanelKeep('gym');break;
+    case 'gymCustom':var nm=($('#gCustom').value||'').trim();if(nm){gs.ex.push({n:nm,sets:[{r:10,w:0}]});openPanelKeep('gym')}break;
+    case 'gymSave':gymSave();break;
+    case 'gymCancel':gs=null;clearInterval(rtT);drawPanel();break;
+    case 'rtGo':rtStart(+d.s);break;case 'rtStop':clearInterval(rtT);rtEnd=0;$('#rtBar').innerHTML='';break;
+    case 'calNav':var m=calM.m+(+d.d),y=calM.y;if(m<0){m=11;y--}if(m>11){m=0;y++}calM={y:y,m:m};renderProgress();break;
+    case 'repN':repN=+d.n;drawPanel();break;
+    case 'repShare':var tx=reportText(report(repN));try{if(navigator.share){navigator.share({text:tx}).catch(function(){})}else navigator.clipboard.writeText(tx).then(function(){toast(T('bk_copied'))})}catch(e){toast(tx)}break;
+    case 'mpVeg':mpVeg=d.v==='1';drawPanel();break;case 'mpNew':mpSeed++;drawPanel();break;case 'mpLog':mpLog();break;
+    case 'setTheme':var cur=document.documentElement.getAttribute('data-theme'),isD=cur?cur==='dark':window.matchMedia('(prefers-color-scheme: dark)').matches,nt=isD?'light':'dark';S.set('theme',nt);applyTheme(nt);drawPanel();break;
+    case 'setVoice':voiceOn=!voiceOn;S.set('voice',voiceOn);drawPanel();break;
+    case 'setBig':var on=document.documentElement.classList.toggle('big');S.set('big',on);drawPanel();break;
+    case 'bkFile':bkFile();break;
+    case 'delAll':var b=$('#delAll');if(!delArm){delArm=true;b.textContent=B('Tap again to confirm','पक्का करने के लिए फिर टैप करो');setTimeout(function(){delArm=false;if(b)b.textContent=B('Delete everything','सब मिटाओ')},4000);break}
+      try{Object.keys(localStorage).forEach(function(k){if(k.indexOf('fb2_')===0)localStorage.removeItem(k)})}catch(e){}mem={};location.reload();break;
+  }
+}
+function openPanelKeep(kind){var p=$('#panel');p.dataset.kind=kind;drawPanel();p.querySelector('.pb2')&&(p.querySelector('.pb2').scrollTop=0)}
+document.addEventListener('input',function(e){var t=e.target;if(t.dataset&&t.dataset.gx!==undefined&&gs){var s=gs.ex[+t.dataset.gx].sets[+t.dataset.gs];s[t.dataset.gf]=Math.max(0,parseFloat(t.value)||0)}});
+document.addEventListener('change',function(e){if(e.target.id==='bkIn')bkRestore(e.target.files[0])});
+
+/* ================= v6c: reference-inspired layer (original artwork, own code) ================= */
+var wkCat='all',trendM='cal',libTab='az',DEFW=['search','week2','rings','resume','wod','daily','recs','water','workout','week','quick','tip'];
+function WDEF(){return {order:DEFW.slice(),hide:[]}}
+(function(){var o=widgets.order;if(o.indexOf('search')<0)o.unshift('search');['week2','wod','daily'].forEach(function(id,i){if(o.indexOf(id)<0){var at=o.indexOf('rings');o.splice(at<0?o.length:at+(id==='week2'?0:id==='wod'?2:3),0,id)}})})();
+WNAME.search=['Search bar','सर्च बार'];WNAME.week2=['Week strip','हफ्ते की पट्टी'];WNAME.wod=['Workout of the day','आज का वर्कआउट'];WNAME.daily=['Daily progress','डेली प्रोग्रेस'];
+
+/* ---- smooth line chart ---- */
+var lcId=0;
+function smoothPath(p){var d='M'+p[0][0].toFixed(1)+' '+p[0][1].toFixed(1),i;for(i=0;i<p.length-1;i++){var a=p[i-1]||p[i],b=p[i],c=p[i+1],e=p[i+2]||c;d+=' C'+(b[0]+(c[0]-a[0])/6).toFixed(1)+' '+(b[1]+(c[1]-a[1])/6).toFixed(1)+','+(c[0]-(e[0]-b[0])/6).toFixed(1)+' '+(c[1]-(e[1]-b[1])/6).toFixed(1)+','+c[0].toFixed(1)+' '+c[1].toFixed(1)}return d}
+function lineChart(vals,labels,target,unit){
+  var W=320,H=150,pl=8,pr=8,pt=18,pb=22,n=vals.length;if(n<2||vals.every(function(v){return v==null}))return '<p class="small muted">'+B('Not enough data yet','अभी डेटा कम है')+'</p>';
+  var nv=vals.filter(function(v){return v!=null}),mn=Math.min.apply(null,nv),mx=Math.max.apply(null,nv);if(target!=null){mn=Math.min(mn,target);mx=Math.max(mx,target)}if(mx===mn){mx+=1;mn-=1}var pad=(mx-mn)*.12;mn-=pad;mx+=pad;
+  var pts=[],i;for(i=0;i<n;i++)if(vals[i]!=null)pts.push([pl+i*(W-pl-pr)/(n-1),pt+(1-(vals[i]-mn)/(mx-mn))*(H-pt-pb)]);
+  var id='lg'+(++lcId),line=pts.length>1?smoothPath(pts):'',last=pts[pts.length-1],lv=nv[nv.length-1];
+  var ty=target!=null?pt+(1-(target-mn)/(mx-mn))*(H-pt-pb):null,tl='';
+  for(i=0;i<n;i+=Math.max(1,Math.floor(n/5)))tl+='<text x="'+(pl+i*(W-pl-pr)/(n-1)).toFixed(1)+'" y="'+(H-6)+'" text-anchor="middle" font-size="9" fill="var(--muted)">'+esc(labels[i]||'')+'</text>';
+  return '<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+B('Trend chart','ट्रेंड चार्ट')+'" style="width:100%;height:auto"><defs><linearGradient id="'+id+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C6F36A" stop-opacity=".35"/><stop offset="1" stop-color="#C6F36A" stop-opacity="0"/></linearGradient></defs>'+
+   (ty!=null?'<line x1="'+pl+'" x2="'+(W-pr)+'" y1="'+ty.toFixed(1)+'" y2="'+ty.toFixed(1)+'" stroke="var(--muted)" stroke-dasharray="3 4" opacity=".6"/>':'')+
+   (line?'<path d="'+line+' L'+last[0].toFixed(1)+' '+(H-pb)+' L'+pts[0][0].toFixed(1)+' '+(H-pb)+' Z" fill="url(#'+id+')"/><path d="'+line+'" fill="none" stroke="#C6F36A" stroke-width="2.5" stroke-linecap="round" style="stroke-dasharray:900;stroke-dashoffset:900;animation:dash 1.1s ease forwards"/>':'')+
+   '<circle cx="'+last[0].toFixed(1)+'" cy="'+last[1].toFixed(1)+'" r="4.5" fill="#C6F36A" stroke="var(--card)" stroke-width="2"/><g transform="translate('+Math.min(W-34,Math.max(34,last[0])).toFixed(1)+' '+Math.max(10,last[1]-10).toFixed(1)+')"><rect x="-30" y="-12" width="60" height="16" rx="8" fill="#C6F36A"/><text y="0" text-anchor="middle" font-size="10" font-weight="800" fill="#101411">'+esc(String(r1(lv)))+(unit?' '+unit:'')+'</text></g>'+tl+'</svg>';
+}
+function trendCard(){
+  var n=pgRange,Tg=profile.t,M=[['cal',B('Calories','कैलोरी'),function(k){var v=sumDay(k).k;return v>0?r0(v):null},Tg.kcal,'kcal'],['min',B('Minutes','मिनट'),function(k){return dayWorkoutMin(k)},null,'min'],['water',B('Water','पानी'),function(k){return r1(waterMl(k)/1000)},Tg.water,'L'],['wt',B('Weight','वज़न'),null,null,'kg']];
+  var m=M.filter(function(x){return x[0]===trendM})[0],ds=lastDays(n,function(){return 0}),vals;
+  if(m[0]==='wt'){var last=null;vals=ds.map(function(d){if(weights[d.k]!=null)last=weights[d.k];return last})}else vals=ds.map(function(d){return m[2](d.k)});
+  return '<div class="card"><div class="chips">'+M.map(function(x){return '<button type="button" data-act="trendM" data-m="'+x[0]+'" aria-pressed="'+(trendM===x[0])+'" class="'+(trendM===x[0]?'on':'')+'">'+x[1]+'</button>'}).join('')+'</div>'+lineChart(vals,ds.map(function(d){return d.l||String(parseKey(d.k).getDate())}),m[3],m[4])+'</div>';
+}
+function donutCard(){
+  var d=sumDay(today),Tg=profile.t,pk=d.p*4,ck=d.c*4,fk=d.f*9,tot=pk+ck+fk||1,R=40,C=2*Math.PI*R,segs=[[pk,'#3DD68C'],[ck,'#F5C542'],[fk,'#5AA2FF']],off=0;
+  var arcs=segs.map(function(s){var l=s[0]/tot*C,o='<circle cx="55" cy="55" r="'+R+'" fill="none" stroke="'+s[1]+'" stroke-width="14" stroke-dasharray="'+Math.max(0,l-2).toFixed(1)+' '+C.toFixed(1)+'" stroke-dashoffset="'+(-off).toFixed(1)+'" transform="rotate(-90 55 55)"/>';off+=l;return o}).join('');
+  var row=function(c,n,g,k){return '<tr><td><i style="background:'+c+'"></i>'+n+'</td><td class="num">'+r0(g)+' g</td><td class="num">'+r0(k/tot*100)+'%</td></tr>'};
+  return '<div class="card"><h2>🍩 '+B('Calories consumed today','आज खाई गई कैलोरी')+'</h2><div class="donut"><svg viewBox="0 0 110 110" aria-hidden="true"><circle cx="55" cy="55" r="'+R+'" fill="none" stroke="var(--track)" stroke-width="14"/>'+arcs+'<text x="55" y="53" text-anchor="middle" font-size="18" font-weight="800" fill="var(--fg)">'+r0(d.k)+'</text><text x="55" y="68" text-anchor="middle" font-size="9" fill="var(--muted)">kcal</text></svg><table class="mt">'+row('#3DD68C',T('pro'),d.p,pk)+row('#F5C542',T('carb'),d.c,ck)+row('#5AA2FF',T('fat'),d.f,fk)+'</table></div></div>';
+}
+function macroBars(){
+  var d=sumDay(today),Tg=profile.t,fb=fiberDay(today),R=[[B('Energy','ऊर्जा'),d.k/Tg.kcal,'#C6F36A'],[T('pro'),d.p/Tg.protein,'#3DD68C'],[T('carb'),d.c/Tg.carbs,'#F5C542'],[T('fat'),d.f/Tg.fat,'#5AA2FF'],[B('Fiber (est.)','फाइबर (अनु.)'),fb/30,'#B58CFF']];
+  return '<div class="card"><h2>🎯 '+B('Macronutrient targets','मैक्रो टारगेट')+'</h2>'+R.map(function(x){return '<div class="chal"><div class="hd"><span>'+x[0]+'</span><span class="num">'+r0(x[1]*100)+'%</span></div><div class="pb"><b style="width:'+clamp(x[1]*100,0,100)+'%;background:'+x[2]+'"></b></div></div>'}).join('')+'</div>';
+}
+function habitsCard(){
+  var Tg=profile.t,d=sumDay(today),meals={};dayList(today).forEach(function(e){meals[e.meal]=1});
+  var H=[[B('Drink '+Tg.water+' L water','रोज़ '+Tg.water+' L पानी'),waterMl(today)/(Tg.water*1000)],[B('Log 3 meals','3 बार खाना लॉग'),Object.keys(meals).length/3],[B('Move 10+ minutes','10+ मिनट वर्कआउट'),dayWorkoutMin(today)/10],[B('Hit protein goal','प्रोटीन लक्ष्य'),d.p/Tg.protein]];
+  return '<div class="card"><h2>✅ '+B('Today\'s habits','आज की आदतें')+'</h2>'+H.map(function(h,i){var s=h[1]>=1?2:h[1]>=.5?1:0;return '<div class="hab"><b>'+(i+1)+'. '+esc(h[0])+'</b><div class="pl"><span class="'+(s===0?'on no':'')+'">'+B('No','नहीं')+'</span><span class="'+(s===1?'on':'')+'">'+B('Getting there','लगभग')+'</span><span class="'+(s===2?'on ok':'')+'">'+B('Done','हो गया')+'</span></div></div>'}).join('')+'</div>';
+}
+function bmiStatus(b){return b<18.5?[B('Underweight','कम वज़न'),'#5AA2FF']:b<25?[B('Standard','सामान्य'),'#3DD68C']:b<30?[B('Overweight','ज़्यादा वज़न'),'#F5C542']:[B('High','बहुत ज़्यादा'),'#FF5757']}
+function goalsCard(){
+  var p=profile,bmi=bmiOf(p),st=bmiStatus(bmi),base=10*p.weight+6.25*p.height-5*p.age,bmr=p.gender==='male'?base+5:p.gender==='female'?base-161:base-78;
+  var G=[[B('Weight','वज़न'),r1(p.weight)+' kg',st[0],st[1]],['BMI',r1(bmi),st[0],st[1]],['BMR',r0(bmr)+' kcal',B('Resting burn','आराम में बर्न'),'#929B91'],[B('Daily target','डेली टारगेट'),p.t.kcal+' kcal',({loss:B('Fat loss','वज़न घटाना'),gain:B('Gain','वज़न बढ़ाना'),maintain:B('Maintain','बनाए रखना')})[p.goal]||'',  '#C6F36A'],[B('Protein','प्रोटीन'),p.t.protein+' g',B('per day','प्रति दिन'),'#3DD68C'],[B('Water','पानी'),p.t.water+' L',B('per day','प्रति दिन'),'#5AA2FF']];
+  var pos=clamp((bmi-15)/20*100,2,98),tip=bmi<18.5?B('Add calorie-dense foods like nuts, ghee, paneer and bananas, and do strength work.','मेवे, घी, पनीर, केले जैसी कैलोरी वाली चीज़ें खाओ और स्ट्रेंथ वर्क करो।'):bmi<25?B('Great range. Keep balanced meals, protein and regular movement.','बढ़िया रेंज है। संतुलित खाना, प्रोटीन और रोज़ की हलचल बनाए रखो।'):B('Slow, steady loss works best: smaller portions of rice and roti, more dal and sabzi, daily walking.','धीरे-धीरे घटाना सबसे अच्छा है: चावल-रोटी कम, दाल-सब्ज़ी ज़्यादा, रोज़ वॉक।');
+  return '<div class="card"><h2>🧮 '+B('Your goals','आपके लक्ष्य')+'</h2><div class="gg">'+G.map(function(g){return '<div class="gt"><span class="small muted">'+g[0]+'</span><b class="num">'+g[1]+'</b><span class="small" style="color:'+g[3]+'">'+esc(g[2])+'</span></div>'}).join('')+'</div></div>'+
+   '<div class="card"><h2>⚖️ BMI '+r1(bmi)+'</h2><div class="gauge"><i style="left:'+pos+'%"></i></div><div class="gl"><span>'+B('Low','कम')+'</span><span>'+B('Standard','सामान्य')+'</span><span>'+B('High','ज़्यादा')+'</span><span>'+B('Very high','बहुत')+'</span></div><p class="small muted">'+B('BMI is a rough guide based on height and weight. It does not see muscle, age or body shape. Not a diagnosis.','BMI ऊँचाई और वज़न पर आधारित मोटा अंदाज़ा है। इसमें मसल, उम्र या शरीर की बनावट नहीं दिखती। ये निदान नहीं है।')+'</p><p class="small"><b>'+B('Tip: ','टिप: ')+'</b>'+tip+'</p></div>';
+}
+var _rg3=renderProgress;
+renderProgress=function(){_rg3();var el=$('#s-progress');if(!profile)return;
+  function mk(h){var d=document.createElement('div');d.innerHTML=h;return d.firstElementChild||d}
+  var tabs=el.children[1],tri=el.children[2];
+  el.insertBefore(mk(trendCard()),tri);
+  var after=el.children[3];el.insertBefore(mk(donutCard()),after.nextSibling);
+  var last=el.lastElementChild;el.insertBefore(mk(macroBars()),last);el.insertBefore(mk(habitsCard()),last);
+  var gg=document.createElement('div');gg.innerHTML=goalsCard();while(gg.firstChild)el.insertBefore(gg.firstChild,last);
+};
+
+/* ---- home blocks ---- */
+function weekStrip(){
+  var d=parseKey(today),mon=addDays(today,-((d.getDay()+6)%7)),Tg=profile.t,h='',act=0,i;
+  for(i=0;i<7;i++){var k=addDays(mon,i),kc=sumDay(k).k,ac=activeDay(k),pc=clamp(kc/Tg.kcal*.6+(ac?.4:0),0,1);if(ac&&k<=today)act++;
+    h+='<button type="button" class="wd'+(k===today?' now':'')+'" data-act="goDay" data-k="'+k+'" aria-label="'+esc(fmtDay(k))+'"><span>'+parseKey(k).toLocaleDateString(LANG==='hi'?'hi-IN':'en-IN',{weekday:'short'})+'</span>'+miniRing(pc,k===today?'#101411':'#C6F36A')+'<b>'+parseKey(k).getDate()+'</b></button>'}
+  return '<div class="card"><div class="row between"><h2>'+B('Weekly goal','साप्ताहिक लक्ष्य')+'</h2><span class="chip">'+act+'/5 '+B('active days','एक्टिव दिन')+'</span></div><div class="wstrip">'+h+'</div><p class="small muted">'+(act>=5?B('Weekly goal done. Great work!','साप्ताहिक लक्ष्य पूरा। शाबाश!'):B('Today is a good day to move.','आज वर्कआउट के लिए अच्छा दिन है।'))+'</p></div>';
+}
+function wodPick(){
+  var hr=new Date().getHours(),dow=parseKey(today).getDay(),doy=Math.floor((parseKey(today)-new Date(parseKey(today).getFullYear(),0,0))/864e5),pool;
+  if(hr<10)pool=['morning','surya','yoga_flow'];else if(hr>=20)pool=['sleepy','yoga_relax','back_pain'];else if(dow>0&&dow<6&&hr<19)pool=['sitting','neck_sh','hunched','back_pain'];else pool=['hiit','dand','full','jj','plank'];
+  var w=wById(pool[doy%pool.length]);return w||WORKOUTS[0];
+}
+var _wb=wBlock;
+wBlock=function(id){
+  if(id==='search')return '<button type="button" class="sbar" data-act="panel" data-p="search"><span>🔍</span><span class="grow muted">'+B('Search workouts, exercises, foods…','वर्कआउट, एक्सरसाइज़, खाना खोजो…')+'</span><span class="mic">🎤</span></button>';
+  if(id==='week2')return weekStrip();
+  if(id==='wod'){var w=wodPick();return '<div class="wod"><div class="wf">'+exFig(EX[w.ex[0]])+'</div><div class="wt"><span class="tag">✨ '+B('AI recommended','AI सुझाव')+'</span><p class="eyebrow">'+B('Workout of the day','आज का वर्कआउट')+'</p><h2>'+esc(L2(w.n))+'</h2><p class="small muted">⏲ '+Math.max(1,Math.round(totalSec(w)/60))+' '+T('min')+' · '+T('lvl_'+w.lvl)+'</p><button type="button" class="btn sm" data-act="startWk" data-id="'+w.id+'">'+B('Start workout','वर्कआउट शुरू')+'</button></div></div>'}
+  if(id==='daily'){var Tg=profile.t,d=sumDay(today),wm=dayWorkoutMin(today),bn=(wlogs[today]||[]).reduce(function(a,w){return a+w.kcal},0);
+    return '<div class="card"><div class="row between"><h2>'+B('Daily progress','डेली प्रोग्रेस')+'</h2><span class="small muted">'+esc(fmtDay(today))+'</span></div><div class="tri"><div class="t">'+miniRing(d.k/Tg.kcal,'#C6F36A')+'<b>'+r0(d.k)+'</b><span>kcal / '+Tg.kcal+'</span></div><div class="t">'+miniRing(wm/20,'#5AA2FF')+'<b>'+wm+'</b><span>'+B('active min / 20','एक्टिव मिनट / 20')+'</span></div><div class="t">'+miniRing(waterMl(today)/(Tg.water*1000),'#3DD68C')+'<b>'+r1(waterMl(today)/1000)+'</b><span>'+B('litres / ','लीटर / ')+Tg.water+'</span></div></div>'+
+      '<div class="tri" style="margin-top:10px"><div class="t"><b>'+(wlogs[today]||[]).length+'</b><span>'+B('workouts','वर्कआउट')+'</span></div><div class="t"><b>'+r0(bn)+'</b><span>'+B('kcal burned','kcal बर्न')+'</span></div><div class="t"><b>'+streak()+'</b><span>'+B('day streak','दिन स्ट्रीक')+'</span></div></div></div>'}
+  return _wb(id);
+};
+
+/* ---- search panel ---- */
+function runSearch(q){
+  q=q.trim().toLowerCase();if(q.length<2)return '<p class="small muted">'+B('Type at least 2 letters. Try "back", "dal", "surya".','कम से कम 2 अक्षर लिखो। जैसे "back", "dal", "surya"।')+'</p>';
+  var m=function(a){return a.join(' ').toLowerCase().indexOf(q)>=0},h='';
+  var ws=WORKOUTS.filter(function(w){return m(w.n.concat(w.sub))}).slice(0,6),es=Object.keys(EX).filter(function(k){return m(EX[k].n)}).slice(0,6),fs=FOODS.filter(function(f){return m([f.n,f.h])}).slice(0,8);
+  if(ws.length)h+='<div class="card" style="padding:8px 14px"><h2 style="padding:6px 0">'+B('Workouts','वर्कआउट')+'</h2>'+ws.map(function(w){return '<button type="button" class="lrow" data-act="startWk" data-id="'+w.id+'"><div class="tx"><b>'+esc(L2(w.n))+'</b><span>'+Math.max(1,Math.round(totalSec(w)/60))+' '+T('min')+'</span></div><span>▶</span></button>'}).join('')+'</div>';
+  if(es.length)h+='<div class="card" style="padding:8px 14px"><h2 style="padding:6px 0">'+B('Exercises','एक्सरसाइज़')+'</h2>'+es.map(function(k){return '<button type="button" class="lrow" data-act="exOpen" data-k="'+k+'"><div class="fg2">'+exFig(EX[k])+'</div><div class="tx"><b>'+esc(L2(EX[k].n))+'</b></div></button>'}).join('')+'</div>';
+  if(fs.length)h+='<div class="card" style="padding:8px 14px"><h2 style="padding:6px 0">'+B('Foods','खाना')+'</h2>'+fs.map(function(f){return '<button type="button" class="lrow" data-act="srchFood" data-n="'+esc(f.n)+'"><div class="tx"><b>'+esc(fname(f))+'</b><span>'+r0(f.k)+' kcal / '+f.g+' g</span></div><span>＋</span></button>'}).join('')+'</div>';
+  return h||'<p class="muted">'+B('Nothing found','कुछ नहीं मिला')+'</p>';
+}
+var SR=window.SpeechRecognition||window.webkitSpeechRecognition,srQ='';
+function listen(cb){if(!SR){toast(B('Voice input is not supported on this browser','इस ब्राउज़र में वॉइस इनपुट नहीं है'));return}
+  try{var r=new SR();r.lang=LANG==='hi'?'hi-IN':'en-IN';r.interimResults=false;r.onresult=function(e){cb(e.results[0][0].transcript)};r.onerror=function(){toast(B('Could not hear you','सुनाई नहीं दिया'))};r.start();toast('🎤 '+B('Listening…','सुन रहा हूँ…'))}catch(e){}}
+
+/* ---- coach v2 ---- */
+function cardsFor(ids){return ids.map(wById).filter(Boolean)}
+function coachReply2(q){
+  var s=q.toLowerCase(),has=function(){return Array.prototype.some.call(arguments,function(w){return s.indexOf(w)>=0})},hr=new Date().getHours();
+  if(has('recover','sore','recovery','aram'))return {x:B('Recovery day: easy mobility, lots of water and some protein (dal, curd, eggs or paneer). Sleep well tonight.','रिकवरी डे: हल्की मोबिलिटी, खूब पानी और थोड़ा प्रोटीन (दाल, दही, अंडा या पनीर)। आज रात अच्छी नींद लो।'),cards:['postrun','full','sleepy']};
+  if(has('tired','thak','थक','exhaust','sleepy','low energy'))return {x:B('Tired days are okay. Go gentle: a short easy stretch usually lifts energy more than lying down. Drink water too.','थकान वाले दिन ठीक हैं। हल्का रखो: छोटा आसान स्ट्रेच अक्सर लेटे रहने से ज़्यादा ऊर्जा देता है। पानी भी पियो।'),cards:[hr>=19?'sleepy':'morning','back_pain']};
+  if(has('5','quick','short','jaldi','fast','express')){var sh=WORKOUTS.filter(function(w){var t=totalSec(w);return w.cat!=='custom'&&t>=180&&t<=420}).slice(0,3).map(function(w){return w.id});return {x:B('Here are short sessions of about 3 to 7 minutes.','ये रहे लगभग 3 से 7 मिनट के छोटे सेशन।'),cards:sh}}
+  if(has('harder','tough','intense','advanced','challenge','mushkil'))return {x:B('Let\'s turn it up. These Pro versions use more rounds and longer work. Warm up first and stop if anything hurts.','चलो मुश्किल करते हैं। इन प्रो वर्ज़न में ज़्यादा राउंड और लंबा वर्क है। पहले वार्म-अप करो और दर्द हो तो रुको।'),cards:['hiitPro','dandPro','plankPro']};
+  var r=coachReply(q);return {x:r,cards:has('workout','exercise','kasrat','वर्कआउट')?[wodPick().id]:[]};
+}
+coachAsk=function(q){q=q.trim();if(!q)return;var r=coachReply2(q);chatLog.push({x:q});chatLog.push({a:1,x:r.x,cards:r.cards||[]});chatLog=chatLog.slice(-30);drawPanel()};
+var _dp2=drawPanel;
+drawPanel=function(){
+  var p=$('#panel'),k=p.dataset.kind;
+  if(k==='coach'){
+    var msgs=chatLog.filter(function(m){return !m.intro}),chips=[B('I feel tired today','आज थकान है'),B('Quick 5-min session','क्विक 5 मिनट सेशन'),B('Make it harder','और मुश्किल करो'),B('Suggest a recovery plan','रिकवरी प्लान बताओ'),B('How am I doing today?','आज मैं कैसा कर रहा हूँ?'),B('Protein ideas','प्रोटीन आइडिया'),B('Back pain','पीठ दर्द')];
+    var cb='<div class="chips" style="flex-wrap:'+(msgs.length?'nowrap':'wrap')+';justify-content:'+(msgs.length?'flex-start':'center')+'">'+chips.map(function(c){return '<button type="button" data-act="coachQ" data-q="'+esc(c)+'">'+esc(c)+'</button>'}).join('')+'</div>';
+    p.innerHTML=head(B('AI Coach (offline)','AI कोच (ऑफलाइन)'))+'<div class="pb2 coachbg" id="chatBox">'+(msgs.length?'<div class="chat">'+msgs.map(function(m){return '<div class="msg2 '+(m.a?'ai':'me')+'">'+esc(m.x)+'</div>'+(m.cards&&m.cards.length?'<div class="cc">'+cardsFor(m.cards).map(function(w){return '<div class="mc"><div class="wf">'+exFig(EX[w.ex[0]])+'</div><b>'+esc(L2(w.n))+'</b><span class="small muted">⏲ '+Math.max(1,Math.round(totalSec(w)/60))+' '+T('min')+'</span><button type="button" class="btn sm" data-act="startWk" data-id="'+w.id+'">'+B('Start','शुरू')+'</button></div>'}).join('')+'</div>':'')}).join('')+'</div>':
+      '<div class="hey"><h1>'+B('Hey, '+esc(profile.name)+'!<br>How are you feeling today?','हे, '+esc(profile.name)+'!<br>आज कैसा महसूस हो रहा है?')+'</h1><p class="small muted">'+B('Offline coach: simple rules on your own data. Not a doctor or live AI.','ऑफलाइन कोच: आपके अपने डेटा पर सिंपल नियम। डॉक्टर या लाइव AI नहीं।')+'</p></div>')+cb+'</div>'+
+      '<form class="cin" id="coachForm"><input id="coachIn" aria-label="'+B('Ask your coach','कोच से पूछो')+'" placeholder="'+B('Ask your coach…','अपने कोच से पूछो…')+'" maxlength="200"><button class="mic2" type="button" data-act="coachMic" aria-label="'+B('Voice input','बोलकर पूछो')+'">🎤</button><button class="btn sm" type="submit">'+B('Send','भेजो')+'</button></form>';
+    var bx=$('#chatBox');bx.scrollTop=bx.scrollHeight;return;
+  }
+  if(k==='search'){
+    p.innerHTML=head(B('Search','खोजो'))+'<div class="pb2"><div class="row"><input id="srchIn" type="search" value="'+esc(srQ)+'" placeholder="'+B('Search workouts, exercises, foods…','वर्कआउट, एक्सरसाइज़, खाना खोजो…')+'" aria-label="'+B('Search','खोजो')+'"><button type="button" class="mic2" data-act="srchMic" aria-label="'+B('Voice input','बोलकर खोजो')+'">🎤</button></div><div id="srchRes">'+runSearch(srQ)+'</div></div>';
+    var i=$('#srchIn');if(i&&!srQ)i.focus();return;
+  }
+  if(k==='lib'){
+    var bodyOf=function(key){var e=EX[key],s=(key+' '+e.n[0]).toLowerCase();
+      return /neck|\bnt[a-z]?\b/.test(s)?B('Neck','गर्दन'):/shoulder|arm|chest|triceps|wrist|hug|cross|door|reach|doorway|sroll|acw|sb/.test(s)?B('Shoulders & arms','कंधे और बाजू'):/plank|crunch|core|mountain/.test(s)?B('Core','कोर'):/back|cat|cobra|child|bridge|spine|twist|kc/.test(s)?B('Back','पीठ'):/quad|ham|calf|hip|lunge|leg|squat|mala|butterfly|bfly|knee|sidelg|hfl|baithak|dand|rl/.test(s)?B('Legs & hips','पैर और हिप'):B('Full body','पूरा शरीर')};
+    var ks=Object.keys(EX).filter(function(x){var e=EX[x],q=libQ.toLowerCase();return (!q||(e.n[0]+' '+e.n[1]).toLowerCase().indexOf(q)>=0)&&(libF==='all'||(libF==='desi'?!isStretchEx(x):isStretchEx(x)))});
+    var grp={},order=[];ks.forEach(function(x){var g=libTab==='az'?(L2(EX[x].n)[0]||'#').toUpperCase():bodyOf(x);if(!grp[g]){grp[g]=[];order.push(g)}grp[g].push(x)});order.sort();
+    p.innerHTML=head(B('Exercise library','एक्सरसाइज़ लाइब्रेरी'))+'<div class="pb2"><input id="libQ" type="search" value="'+esc(libQ)+'" placeholder="'+B('Search exercises','एक्सरसाइज़ खोजो')+'" aria-label="'+B('Search','खोजो')+'">'+
+      '<div class="tabs"><button type="button" data-act="libTab" data-t="az" aria-pressed="'+(libTab==='az')+'">A–Z</button><button type="button" data-act="libTab" data-t="body" aria-pressed="'+(libTab==='body')+'">'+B('Body part','शरीर का हिस्सा')+'</button></div>'+
+      '<div class="tabs">'+[['all',B('All','सभी')],['desi',B('Strength','स्ट्रेंथ')],['st',B('Stretch','स्ट्रेच')]].map(function(f){return '<button type="button" data-act="libF" data-f="'+f[0]+'" aria-pressed="'+(libF===f[0])+'">'+f[1]+'</button>'}).join('')+'</div>'+
+      (order.length?order.map(function(g){return '<div class="lh">'+esc(g)+'</div><div class="card" style="padding:4px 14px">'+grp[g].map(function(x){var e=EX[x];return '<button type="button" class="lrow" data-act="exOpen" data-k="'+x+'"><div class="fg2">'+exFig(e)+'</div><div class="tx"><b>'+esc(L2(e.n))+'</b><span>'+esc(L2(e.d)).slice(0,60)+'…</span></div></button>'}).join('')+'</div>'}).join(''):'<p class="muted small">'+B('No match','कुछ नहीं मिला')+'</p>')+'</div>';
+    var q=$('#libQ');if(q&&libQ){q.focus();try{q.setSelectionRange(libQ.length,libQ.length)}catch(e){}}return;
+  }
+  _dp2();
+  if(k==='gym'&&!gs){var b=gymBest(),top=Object.keys(b).sort(function(x,y){return b[y].e-b[x].e}).slice(0,3);if(top.length){var d=document.createElement('div');d.className='prc';d.innerHTML=top.map(function(n){return '<div><b class="num">'+b[n].w+'</b><span>kg</span></div><small>'+esc(gname(n))+'</small>'}).join('').replace(/<div><b/g,'<div class="c"><b').replace(/<\/span><\/div><small>/g,'</span></div><small>');var rows='';top.forEach(function(n){rows+='<div class="pc"><div class="c"><b class="num">'+b[n].w+'</b><span>kg</span></div><small>'+esc(gname(n))+'</small></div>'});d.innerHTML=rows;var pb=$('#panel .pb2');pb.insertBefore(d,pb.firstChild)}}
+};
+
+/* ---- workouts tab: pills + workout of the day ---- */
+var _rw2=renderWorkouts;
+renderWorkouts=function(){_rw2();var el=$('#s-workouts'),w=wodPick(),bar=el.querySelector('.rowb'),used={};WORKOUTS.forEach(function(x){used[x.cat]=1});
+  var pills=[['all',B('All','सभी')]].concat(CATS_W.filter(function(c){return used[c[0]]}).map(function(c){return [c[0],L2(c[1]).replace(/\b(\w)(\w*)/g,function(m,a,b){return a+b.toLowerCase()})]}));
+  var d=document.createElement('div');d.innerHTML='<div class="wod" style="margin-bottom:12px"><div class="wf">'+exFig(EX[w.ex[0]])+'</div><div class="wt"><span class="tag">✨ '+B('Workout of the day','आज का वर्कआउट')+'</span><h2>'+esc(L2(w.n))+'</h2><p class="small muted">⏲ '+Math.max(1,Math.round(totalSec(w)/60))+' '+T('min')+' · '+T('lvl_'+w.lvl)+'</p><button type="button" class="btn sm" data-act="startWk" data-id="'+w.id+'">'+B('Start workout','वर्कआउट शुरू')+'</button></div></div><div class="chips pillrow">'+pills.map(function(c){return '<button type="button" data-act="wkCat" data-c="'+c[0]+'" aria-pressed="'+(wkCat===c[0])+'" class="'+(wkCat===c[0]?'on':'')+'">'+esc(c[1])+'</button>'}).join('')+'</div>';
+  var ref=bar?bar.nextSibling:el.children[1];while(d.firstChild)el.insertBefore(d.firstChild,ref)};
+
+/* ---- profile: stats + list rows ---- */
+var _rp3=renderProfile;
+renderProfile=function(){_rp3();var el=$('#s-profile'),ph=el.querySelector('.phero');if(!ph)return;
+  var days=Object.keys(wlogs).filter(function(k){return wlogs[k].length}).length,burn=Object.keys(wlogs).reduce(function(a,k){return a+wlogs[k].reduce(function(b,w){return b+w.kcal},0)},0),un=unread();
+  var c=document.createElement('div');c.innerHTML='<div class="card"><div class="tri"><div class="t"><b class="num">'+totalWorkouts()+'</b><span>'+B('Total workouts','कुल वर्कआउट')+'</span></div><div class="t"><b class="num">'+days+'</b><span>'+B('Active days','एक्टिव दिन')+'</span></div><div class="t"><b class="num">'+(burn>=1000?r1(burn/1000)+'K':r0(burn))+'</b><span>'+B('Calories burned','कैलोरी बर्न')+'</span></div></div></div>'+
+   '<div class="card" style="padding:4px 16px">'+[['⚙️',B('Preferences','प्राथमिकताएँ'),'settings',''],['🔔',B('Notifications','सूचनाएँ'),'notif',un?'<i class="nb">'+un+'</i>':''],['📊',B('Reports','रिपोर्ट'),'report',''],['🔒',B('Privacy & Security','प्राइवेसी और सिक्योरिटी'),'privacy',''],['❓',B('Help & support','मदद और सपोर्ट'),'help','']].map(function(r){return '<button type="button" class="setrow" data-act="panel" data-p="'+r[2]+'"><span>'+r[0]+'</span><b class="grow">'+r[1]+'</b>'+r[3]+'<span class="muted">›</span></button>'}).join('')+'<button type="button" class="setrow" data-act="bkFile"><span>📤</span><b class="grow">'+B('Export data','डेटा एक्सपोर्ट')+'</b><span class="muted">›</span></button></div>';
+  var ref=ph.nextSibling;while(c.firstChild)el.insertBefore(c.firstChild,ref)};
+
+/* ---- actions ---- */
+var _v6b=v6bAct;
+v6bAct=function(a,el){var d=el.dataset;switch(a){
+  case 'trendM':trendM=d.m;renderProgress();break;
+  case 'goDay':logDate=d.k;setTab('log');break;
+  case 'wkCat':wkCat=d.c;renderWorkouts();break;
+  case 'libTab':libTab=d.t;drawPanel();break;
+  case 'coachMic':listen(function(t){coachAsk(t)});break;
+  case 'srchMic':listen(function(t){srQ=t;drawPanel()});break;
+  case 'srchFood':var f=foodByName(d.n);ovClose();setTimeout(function(){setTab('log');openSheet();if(f)pickFood(f)},60);break;
+  default:_v6b(a,el)}};
+document.addEventListener('input',function(e){if(e.target.id==='srchIn'){srQ=e.target.value;var r=$('#srchRes');if(r)r.innerHTML=runSearch(srQ)}});
 
 /* ---------- events ---------- */
 document.addEventListener('click',function(ev){
